@@ -191,6 +191,67 @@ kbd{background:var(--surface2);border:1px solid var(--line);border-bottom-width:
 .rm-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:5px;font-size:.76rem;color:var(--muted)}
 .rm-col i{display:block;width:100%;max-width:42px;background:var(--lime);border-radius:8px 8px 0 0;min-height:3px}
 .toggle-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+/* Plan-first layout, resources, units, print */
+.plan-hero h2{font-size:clamp(2.4rem,7vw,4.4rem);font-weight:900}
+.plan-hero h2 span{color:var(--accent);display:block}
+.plan-layout{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start;margin-top:18px}
+.plan-controls-card{position:sticky;top:84px}
+.ctl-label{font-weight:800;margin:18px 0 8px}
+.ctl-label:first-child{margin-top:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px;background:var(--dark);border:1px solid var(--line);border-radius:999px;padding:5px}
+.seg button{flex:1 1 auto;background:transparent;color:var(--muted);min-height:42px;padding:.45rem .7rem;white-space:nowrap}
+.seg button.active{background:var(--surface2);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.seg.wrap2 button{flex:1 1 42%}
+.plan-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:start}
+.plan-kicker{color:var(--muted);font-weight:700}
+.plan-kicker i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-right:8px}
+.plan-title{font-size:clamp(1.9rem,5vw,2.8rem);font-weight:900}
+.plan-chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.plan-chips span{border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;color:var(--muted)}
+.weeks.wide{display:grid;grid-template-columns:repeat(12,1fr);gap:7px}
+.weeks.wide button{width:auto;border-radius:14px;padding:.7rem 0}
+.sets-head{display:flex;justify-content:space-between;align-items:end;margin:20px 0 12px}
+.sets-head .total{font-family:Archivo;font-size:2.2rem;font-weight:900;line-height:1}
+.vol-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 26px}
+.vol-row .vol-label{display:flex;justify-content:space-between;gap:10px;font-size:.95rem}
+.vol-row .vol-label span{color:var(--muted)}
+.blocks{display:flex;gap:3px;margin-top:6px}
+.blocks i{flex:1;height:16px;border-radius:4px;background:var(--surface2)}
+.blocks i.on{background:#9a8ab5}
+.blocks i.hot{background:var(--accent)}
+.blocks i.good{background:var(--lime)}
+.session-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.day li .ex-open{background:none;padding:0;min-height:0;border-radius:0;text-align:left;font-weight:800;color:var(--ink)}
+.day li .ex-open:hover{color:var(--accent2)}
+.view-toggle{display:flex;gap:6px;background:var(--dark);border:1px solid var(--line);border-radius:999px;padding:5px;margin-bottom:14px}
+.view-toggle button{flex:1;background:transparent;color:var(--muted)}
+.view-toggle button.active{background:var(--surface2);color:var(--ink)}
+.explore-vol .bar-row{grid-template-columns:96px 1fr 64px}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.res-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow)}
+.res-card p{color:var(--muted);margin:0}
+.res-card button{margin-top:auto;align-self:flex-start}
+.unit-toggle{display:inline-flex;gap:5px;background:var(--dark);border:1px solid var(--line);border-radius:999px;padding:4px;vertical-align:middle}
+.unit-toggle button{min-height:36px;padding:.3rem .8rem;background:transparent;color:var(--muted)}
+.unit-toggle button.active{background:var(--accent);color:var(--accent-ink)}
+.suggest{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:13px 15px;margin-top:14px}
+.suggest b{color:var(--lime)}
+.session-panel{margin-bottom:16px}
+.print-sheet{display:none;background:#fff;color:#111;border-radius:18px;padding:24px;margin-top:16px;white-space:pre-wrap;font-family:Barlow,sans-serif}
+.print-sheet.open{display:block}
+.install-steps{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+@media(max-width:980px){.plan-layout{grid-template-columns:1fr}.plan-controls-card{position:static}.shelf{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.vol-grid,.shelf,.install-steps{grid-template-columns:1fr}.weeks.wide{grid-template-columns:repeat(6,1fr)}}
+@media print{
+  body{background:#fff}
+  header,nav,#explore,#exercises,#resources,#log,#progress,#guide,footer,.modal,.palette,.toast,.plan-controls-card,.plan-top .row-actions,.session-actions,.swap-btn{display:none!important}
+  .wrap{max-width:none;padding:0}
+  #plan{padding:0}
+  .plan-layout{display:block}
+  .card{box-shadow:none;border:0;background:#fff;color:#111}
+  .print-sheet{display:block;border:0;padding:0}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -199,7 +260,7 @@ kbd{background:var(--surface2);border:1px solid var(--line);border-bottom-width:
   <div class="wrap">
     <div class="eyebrow">Kwame Training</div>
     <h1>Train with<br>a plan.</h1>
-    <p>Pick a muscle. Find an exercise. Build 12 weeks. Log every set.</p>
+    <p>Free to use. No account. Build 12 weeks. Log every set.</p>
     <div class="stats">
       <div class="stat"><b id="statExercises">0</b><span>exercises</span></div>
       <div class="stat"><b>12</b><span>muscle groups</span></div>
@@ -210,10 +271,65 @@ kbd{background:var(--surface2);border:1px solid var(--line);border-bottom-width:
 </header>
 
 <nav aria-label="Sections"><div class="wrap">
-  <a href="#explore">Muscles</a><a href="#exercises">Exercises</a><a href="#plan">12 week plan</a><a href="#log">Log</a><a href="#progress">Progress</a><a href="#guide">Guide</a><button id="paletteBtn" type="button">Search <kbd>Ctrl K</kbd></button>
+  <a href="#plan">Plan</a><a href="#explore">Muscles</a><a href="#exercises">Exercises</a><a href="#resources">Free resources</a><a href="#log">Log</a><a href="#progress">Progress</a><a href="#guide">Guide</a><button id="paletteBtn" type="button">Search <kbd>Ctrl K</kbd></button>
 </div></nav>
 
 <main class="wrap">
+<section id="plan" class="plan-hero">
+  <h2>12-week <span>training plan</span></h2>
+  <p class="lead">Choose your goal, days and kit. Swap any exercise. Tap a move to see the demo.</p>
+  <div class="plan-layout">
+    <div class="card plan-controls-card" aria-label="Plan choices">
+      <p class="ctl-label">What do you want?</p>
+      <div class="seg" data-plan-group="goal">
+        <button data-val="Muscle">Muscle</button><button data-val="Strength">Strength</button><button data-val="Fitness">Feel better</button>
+      </div>
+      <p class="ctl-label">How long have you trained?</p>
+      <div class="seg" data-plan-group="level">
+        <button data-val="Beginner">New</button><button data-val="Intermediate">6+ months</button><button data-val="Advanced">2+ years</button>
+      </div>
+      <p class="ctl-label">Days a week</p>
+      <div class="seg" data-plan-group="days">
+        <button data-val="2">2</button><button data-val="3">3</button><button data-val="4">4</button><button data-val="5">5</button>
+      </div>
+      <p class="ctl-label">What do you have?</p>
+      <div class="seg wrap2" data-plan-group="kit">
+        <button data-val="Barbell">Barbell</button><button data-val="Dumbbells">Dumbbells</button><button data-val="Resistance bands">Resistance bands</button><button data-val="No equipment">No equipment</button>
+      </div>
+      <p class="ctl-label">Time per session</p>
+      <div class="seg" data-plan-group="minutes">
+        <button data-val="30">30 min</button><button data-val="45">45 min</button><button data-val="60">60 min</button>
+      </div>
+      <p class="ctl-label">Extra focus</p>
+      <div class="seg" data-plan-group="focus">
+        <button data-val="Even">Even</button><button data-val="Legs">Glutes and legs</button><button data-val="Upper">Upper body</button>
+      </div>
+      <button class="primary" id="buildPlan" style="width:100%;margin-top:20px">Build my 12 weeks</button>
+      <p class="note" style="margin-top:10px">Free. No account. Your plan saves in this browser only.</p>
+    </div>
+    <div class="card">
+      <div class="plan-top">
+        <div><div class="plan-kicker"><i></i>Your plan</div><div class="plan-title" id="planTitle">Build muscle</div></div>
+        <div class="row-actions" style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="primary" id="sharePlan">Share plan</button>
+          <button id="printPlan">Print view</button>
+          <button id="copyPlan">Copy week</button>
+        </div>
+      </div>
+      <div class="plan-chips" id="planChips"></div>
+      <div class="weeks wide" id="weekBtns" aria-label="Choose week"></div>
+      <p id="weekNote" style="color:var(--muted)"></p>
+      <div class="phase" id="phaseBox"></div>
+      <div class="sets-head"><span>Sets this week</span><span class="total" id="setsTotal">0</span></div>
+      <div class="vol-grid" id="planVolume"></div>
+      <p class="note" style="margin-top:10px">Main muscle sets only. These add up to the total above. My week also counts helping muscles at half, so its numbers run higher.</p>
+      <h3 style="margin-top:26px">Sessions</h3>
+      <div class="days" id="planDays"></div>
+      <div class="print-sheet" id="printSheet" aria-label="Printable plan"></div>
+    </div>
+  </div>
+</section>
+
 <section id="explore">
   <h2>Explore muscles</h2>
   <p class="lead">Drag the body to rotate it. Tap a muscle. The list will filter for you.</p>
@@ -288,11 +404,23 @@ kbd{background:var(--surface2);border:1px solid var(--line);border-bottom-width:
       </div>
     </div>
     <div class="card">
+      <div class="view-toggle" role="group" aria-label="Muscle explorer view">
+        <button class="small active" data-explore-view="muscle">Muscles</button>
+        <button class="small" data-explore-view="volume">My week</button>
+      </div>
+      <div id="exploreVolume" class="explore-vol" hidden>
+        <h3 id="exploreVolumeTitle">Planned this week</h3>
+        <p class="note" id="exploreVolumeNote">Nothing logged in the last 7 days, so this is what your plan will cover.</p>
+        <div id="exploreVolumeBars" style="margin-top:12px"></div>
+        <p class="note" id="explorePlanVolume"></p>
+      </div>
+      <div id="exploreMuscle">
       <h3 id="muscleTitle">All muscles</h3>
       <p id="muscleText">Start with big moves. Squat. Hinge. Push. Pull. Then add smaller work.</p>
       <div class="chips" id="muscleChips"></div>
       <div id="musclePanel" style="margin-top:14px"></div>
       <p class="note" style="margin-top:14px">Tip. Train each muscle twice a week if you can recover.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -313,44 +441,35 @@ kbd{background:var(--surface2);border:1px solid var(--line);border-bottom-width:
   <div style="text-align:center;margin-top:18px"><button id="showMore" class="primary" hidden>Show more exercises</button></div>
 </section>
 
-<section id="plan">
-  <h2>12 week plan builder</h2>
-  <p class="lead">Pick your days. Pick your goal. Your plan saves in this browser only.</p>
-  <div class="card" style="margin-top:16px">
-    <div class="plan-controls">
-      <div><label for="daysSel">Days each week</label><select id="daysSel"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
-      <div><label for="goalSel">Goal</label><select id="goalSel"><option>Muscle</option><option>Strength</option><option>Fitness</option></select></div>
-      <div><label for="kitSel">Kit you have</label><select id="kitSel"><option>All kit</option><option>Barbell</option><option>Dumbbells</option><option>Resistance bands</option><option>No equipment</option></select></div>
-      <div><label for="levelSel">Level</label><select id="levelSel"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></div>
-    </div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-      <button class="primary" id="buildPlan">Build my 12 weeks</button>
-      <button id="copyPlan">Copy this week</button>
-    </div>
-    <div class="weeks" id="weekBtns" aria-label="Choose week"></div>
-    <div class="phase" id="phaseBox"></div>
-    <div class="days" id="planDays"></div>
-  </div>
+
+<section id="resources">
+  <h2>Free resources</h2>
+  <p class="lead">Guides, programmes, short courses and demo videos. All free. No account needed.</p>
+  <div class="lib-links" id="resFilters" aria-label="Resource categories"></div>
+  <div class="shelf" id="resShelf"></div>
 </section>
 
 <section id="log">
   <h2>Workout log</h2>
-  <p class="lead">Log sets, reps and kg. Saves in this browser only. Export a backup now and then.</p>
+  <p class="lead">Log sets, reps and weight. Saves in this browser only. Export a backup now and then.</p>
+  <p style="margin-top:12px"><b>Weight unit</b> <span class="unit-toggle" role="group" aria-label="Weight unit"><button type="button" data-unit="kg">kg</button><button type="button" data-unit="lb">lb</button></span></p>
+  <div class="card session-panel" id="sessionPanel" hidden style="margin-top:16px"></div>
   <div class="grid log-grid" style="margin-top:16px">
     <form class="card phone" id="logForm">
       <div class="phone-bar"><span id="phoneToday">Today</span><span class="dot"></span><span id="phoneSets">0 sets today</span></div>
       <div class="form-grid">
         <div class="full"><label for="logExercise">Exercise</label><select id="logExercise" required></select></div>
         <div><label for="logDate">Date</label><input id="logDate" type="date" required></div>
-        <div><label for="logKg">Weight kg</label><input id="logKg" type="number" min="0" step="0.5" value="0"></div>
+        <div><label for="logKg" id="logKgLabel">Weight kg</label><input id="logKg" type="number" min="0" step="0.5" value="0"></div>
         <div><label for="logSets">Sets</label><input id="logSets" type="number" min="1" max="20" value="3" required></div>
         <div><label for="logReps">Reps each set</label><input id="logReps" type="number" min="1" max="100" value="10" required></div>
         <div class="full"><label for="logNotes">Notes</label><input id="logNotes" type="text" placeholder="Felt strong. Last set hard."></div>
       </div>
+      <div class="suggest" id="suggestBox" aria-live="polite"></div>
       <button class="primary" type="submit" style="width:100%;margin-top:16px">Add to log</button>
       <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
-        <button type="button" class="small" id="exportBtn">Export backup</button>
-        <button type="button" class="small" id="importBtn">Import backup</button>
+        <button type="button" class="small" id="exportBtn">Export backup JSON</button>
+        <button type="button" class="small" id="importBtn">Import backup JSON</button>
         <input type="file" id="importFile" accept="application/json" hidden>
       </div>
     </form>
@@ -411,12 +530,25 @@ kbd{background:var(--surface2);border:1px solid var(--line);border-bottom-width:
       </ul>
     </div>
     <div class="card">
+      <h3>Put it on your phone</h3>
+      <p class="note">Add it to your home screen. It opens like an app. Your log stays on that phone browser.</p>
+      <button class="primary" id="installBtn" style="margin-top:10px">Add to home screen</button>
+      <div class="install-steps">
+        <div><b>Android Chrome</b><p class="note">Open the page. Tap the three dots. Tap Add to Home screen. Tap Install or Add.</p></div>
+        <div><b>iPhone Safari</b><p class="note">Open the page in Safari. Tap Share. Tap Add to Home Screen. Tap Add.</p></div>
+      </div>
+    </div>
+    <div class="card">
       <h3>Questions</h3>
       <details><summary>How heavy should it feel?</summary><p>Hard but clean. The last rep should slow down. Form should not break.</p></details>
       <details><summary>When do I add weight?</summary><p>Hit the top reps on all sets. Then add the smallest jump next time.</p></details>
       <details><summary>What is week 12 for?</summary><p>It is a deload. Use half the sets. Use lighter weight. Come back fresh.</p></details>
       <details><summary>How much protein?</summary><p>Aim for a palm of protein at each meal. Sleep well too. Both help recovery.</p></details>
-      <details><summary>Where is my log saved?</summary><p>In this browser only. Use Export backup to keep a copy. Import it on a new device.</p></details>
+      <details><summary>Where is my log saved?</summary><p>In this browser only. Use Export backup JSON to keep a copy. Import it on a new device.</p></details>
+      <details><summary>Is it really free?</summary><p>Yes. Every plan, exercise and resource here is free. There is no paid tier.</p></details>
+      <details><summary>Do I need an account?</summary><p>No. There is no sign up and no password. Open the page and train.</p></details>
+      <details><summary>Does my data leave my browser?</summary><p>No. Your plan and log stay in this browser. Nothing is sent to a server. Clearing browser data can delete them, so export a backup now and then.</p></details>
+      <details><summary>What kit do I need?</summary><p>Pick one. Barbell, dumbbells, resistance bands or no equipment. The plan only uses the kit you pick.</p></details>
     </div>
   </div>
 </section>
@@ -608,7 +740,7 @@ $("modal").addEventListener("click",function(e){if(e.target===this)this.classLis
 document.addEventListener("keydown",function(e){if(e.key==="Escape")$("modal").classList.remove("open")});
 $("modalLog").addEventListener("click",function(){
   if(!modalExercise)return;
-  $("logExercise").value=modalExercise[0]; $("logSets").value=modalExercise[3]; $("logReps").value=parseInt(modalExercise[4],10)||10;
+  prefillLog(modalExercise,modalExercise[3],parseInt(modalExercise[4],10)||10);
   $("modal").classList.remove("open");
   document.getElementById("log").scrollIntoView({behavior:"smooth"});
   toast(modalExercise[0]+" ready to log.");
@@ -753,11 +885,7 @@ function phaseFor(w){
   if(w<=11)return{name:"Push",note:"Hard sets. Leave 1 rep in reserve.",rpe:"RPE 9"};
   return{name:"Deload",note:"Half the sets. Light weight. Recover well.",rpe:"RPE 5"};
 }
-function kitAllows(e,kit){
-  if(!kit||kit==="All kit")return true;
-  if(kit==="No equipment")return e[2]==="No equipment";
-  return e[2]===kit||e[2]==="No equipment";
-}
+function kitAllows(e,kit){return e[2]===kit}
 function pickExercise(muscle,kit,seed){
   var pool=EX.filter(function(e){return e[1]===muscle});
   var ok=pool.filter(function(e){return kitAllows(e,kit)});
@@ -765,8 +893,18 @@ function pickExercise(muscle,kit,seed){
   return ok[Math.abs(seed)%ok.length];
 }
 function buildPlanData(){
-  return {days:+$("daysSel").value,goal:$("goalSel").value,kit:$("kitSel").value,level:$("levelSel").value,done:(plan&&plan.done)||{},swaps:(plan&&plan.swaps)||{}};
+  var base=plan||{};
+  return {days:[2,3,4,5].indexOf(+base.days)>-1?+base.days:3,
+    goal:["Muscle","Strength","Fitness"].indexOf(base.goal)>-1?base.goal:"Muscle",
+    kit:["Barbell","Dumbbells","Resistance bands","No equipment"].indexOf(base.kit)>-1?base.kit:"Dumbbells",
+    level:["Beginner","Intermediate","Advanced"].indexOf(base.level)>-1?base.level:"Beginner",
+    minutes:[30,45,60].indexOf(+base.minutes)>-1?+base.minutes:45,
+    focus:["Even","Legs","Upper"].indexOf(base.focus)>-1?base.focus:"Even",
+    done:base.done||{},swaps:base.swaps||{}};
 }
+function exercisesPerSession(){return plan.minutes===30?4:6}
+function focusMuscles(){return plan.focus==="Legs"?["Glutes","Quads","Hamstrings","Calves"]:plan.focus==="Upper"?["Chest","Back","Shoulders","Biceps","Triceps"]:[]}
+function setsFor(muscle,sc){return sc.sets+(focusMuscles().indexOf(muscle)>-1?1:0)}
 function alternatives(muscle,kit){
   var pool=EX.filter(function(e){return e[1]===muscle});
   var ok=pool.filter(function(e){return kitAllows(e,kit)});
@@ -782,7 +920,7 @@ function planExercise(di,i,muscle){
 }
 function dayExercises(di,dayName){
   var used={},out=[];
-  TEMPLATES[dayName].forEach(function(m,i){
+  TEMPLATES[dayName].slice(0,exercisesPerSession()).forEach(function(m,i){
     var ex=planExercise(di,i,m);
     if(used[ex[0]]){
       var pool=alternatives(m,plan.kit);
@@ -800,43 +938,83 @@ function scheme(p,w){
   var base=p.goal==="Strength"?{sets:4,reps:"5"}:p.goal==="Fitness"?{sets:3,reps:"12"}:{sets:3,reps:"10"};
   if(p.level==="Beginner")base.sets=Math.max(2,base.sets-1);
   if(p.level==="Advanced")base.sets+=1;
+  if(p.minutes===60)base.sets+=1;
   if(w===12)base.sets=Math.max(1,Math.round(base.sets/2));
   return base;
 }
+function planWeeklySets(){
+  var sc=scheme(plan,week), by={}, total=0;
+  SPLITS[plan.days].forEach(function(dayName,di){
+    TEMPLATES[dayName].slice(0,exercisesPerSession()).forEach(function(m){
+      var n=setsFor(m,sc); by[m]=(by[m]||0)+n; total+=n;
+    });
+  });
+  return {by:by,total:total};
+}
+function volumeLabel(n){return n>=10?"High volume":n>=6?"Growth zone":"Building"}
 function renderPlan(){
-  if(!plan)plan=buildPlanData();
-  if(["All kit","Barbell","Dumbbells","Resistance bands","No equipment"].indexOf(plan.kit)<0){
-    plan.kit=plan.kit==="Dumbbells"?"Dumbbells":"All kit";
-  }
-  $("daysSel").value=plan.days;$("goalSel").value=plan.goal;$("kitSel").value=plan.kit;$("levelSel").value=plan.level;
+  plan=buildPlanData();
+  document.querySelectorAll("[data-plan-group]").forEach(function(group){
+    var key=group.dataset.planGroup;
+    group.querySelectorAll("button").forEach(function(b){
+      var on=String(plan[key])===b.dataset.val;
+      b.classList.toggle("active",on); b.setAttribute("aria-pressed",on);
+    });
+  });
+  $("planTitle").textContent=plan.goal==="Strength"?"Get stronger":plan.goal==="Fitness"?"Feel better":"Build muscle";
+  var focusLabel=plan.focus==="Legs"?"Glutes and legs focus":plan.focus==="Upper"?"Upper body focus":"Even focus";
+  $("planChips").innerHTML="<span>"+plan.days+" days</span><span>About "+plan.minutes+" min</span><span>"+plan.kit+"</span><span>"+focusLabel+"</span>";
   $("weekBtns").innerHTML=Array.from({length:12},function(_,i){
     return '<button data-week="'+(i+1)+'" class="'+(week===i+1?"active":"")+'" aria-label="Week '+(i+1)+'">'+(i+1)+'</button>';
   }).join("");
   var ph=phaseFor(week), sc=scheme(plan,week);
-  $("phaseBox").innerHTML='<span><b>Week '+week+' · '+ph.name+'</b><br>'+ph.note+'</span><span><b>'+ph.rpe+'</b><br>'+sc.sets+' sets · '+sc.reps+' reps</span>';
+  $("weekNote").textContent="Week "+week+". "+ph.name+". "+ph.note;
+  $("phaseBox").innerHTML='<span><b>'+ph.rpe+'</b><br>Effort guide</span><span><b>'+sc.sets+' sets \u00b7 '+sc.reps+' reps</b><br>Each exercise</span><span><b>'+exercisesPerSession()+' exercises</b><br>Each session</span>';
+  var wk=planWeeklySets();
+  $("setsTotal").textContent=wk.total;
+  var rows=Object.keys(wk.by).sort(function(a,b){return wk.by[b]-wk.by[a]||a.localeCompare(b)});
+  $("planVolume").innerHTML=rows.map(function(m){
+    var n=wk.by[m], blocks="";
+    for(var i=0;i<18;i++){
+      var cls=i<n?(i===n-1?(n>=10?"hot":"good"):"on"):"";
+      blocks+='<i class="'+cls+'"></i>';
+    }
+    return '<div class="vol-row"><div class="vol-label"><b>'+m+': '+n+'</b><span>'+volumeLabel(n)+'</span></div><div class="blocks" aria-hidden="true">'+blocks+'</div></div>';
+  }).join("");
   var split=SPLITS[plan.days];
   $("planDays").innerHTML=split.map(function(dayName,di){
     var key=week+"-"+di, done=!!plan.done[key];
     var chosen=dayExercises(di,dayName);
-    var items=TEMPLATES[dayName].map(function(m,i){
+    var items=TEMPLATES[dayName].slice(0,exercisesPerSession()).map(function(m,i){
       var ex=chosen[i];
-      return '<li><b>'+ex[0]+'</b> <button class="swap-btn" data-swap="'+di+'-'+i+'" data-muscle="'+m+'" aria-label="Swap '+ex[0]+'">Swap</button><span>'+m+' · '+ex[2]+' · '+sc.sets+' x '+sc.reps+'</span></li>';
+      return '<li><button class="ex-open" data-plan-ex="'+ex[0]+'">'+ex[0]+'</button> <button class="swap-btn" data-swap="'+di+'-'+i+'" data-muscle="'+m+'" aria-label="Swap '+ex[0]+'">Swap</button><span>'+m+' \u00b7 '+ex[2]+' \u00b7 '+setsFor(m,sc)+' x '+sc.reps+'</span></li>';
     }).join("");
-    return '<div class="day'+(done?" done":"")+'"><div class="day-head"><h3>Day '+(di+1)+' · '+dayName+'</h3><button class="small '+(done?"active":"")+'" data-done="'+key+'">'+(done?"Done ✓":"Mark done")+'</button></div><ol>'+items+'</ol></div>';
+    return '<div class="day'+(done?" done":"")+'"><div class="day-head"><h3>Day '+(di+1)+' \u00b7 '+dayName+'</h3><button class="small '+(done?"active":"")+'" data-done="'+key+'">'+(done?"Done \u2713":"Mark done")+'</button></div><ol>'+items+'</ol>'
+      +'<div class="session-actions"><button class="small primary" data-start="'+di+'">Start session</button><button class="small" data-record="'+di+'">Record manually</button></div></div>';
   }).join("");
+  if(typeof renderExploreVolume==="function")renderExploreVolume();
 }
 $("buildPlan").addEventListener("click",function(){
-  var keepDone=plan?plan.done:{};
-  plan=buildPlanData(); plan.done=keepDone; save("kwameTrainingPlanV1",plan); week=1; renderPlan();
+  plan=buildPlanData(); save("kwameTrainingPlanV1",plan); week=1; renderPlan();
   toast("12 week plan built. Week 1 is ready.");
 });
-["daysSel","goalSel","kitSel","levelSel"].forEach(function(id){
-  $(id).addEventListener("change",function(){
-    plan=buildPlanData(); save("kwameTrainingPlanV1",plan); renderPlan();
+document.querySelectorAll("[data-plan-group]").forEach(function(group){
+  group.addEventListener("click",function(e){
+    var b=e.target.closest("button[data-val]"); if(!b)return;
+    plan=buildPlanData();
+    var key=group.dataset.planGroup;
+    plan[key]=(key==="days"||key==="minutes")?+b.dataset.val:b.dataset.val;
+    save("kwameTrainingPlanV1",plan); renderPlan();
   });
 });
 $("weekBtns").addEventListener("click",function(e){var b=e.target.closest("[data-week]");if(b){week=+b.dataset.week;renderPlan()}});
 $("planDays").addEventListener("click",function(e){
+  var open=e.target.closest("[data-plan-ex]");
+  if(open){openExercise(EX.find(function(x){return x[0]===open.dataset.planEx}));return}
+  var start=e.target.closest("[data-start]");
+  if(start){startSession(+start.dataset.start);return}
+  var rec=e.target.closest("[data-record]");
+  if(rec){recordManually(+rec.dataset.record);return}
   var sw=e.target.closest("[data-swap]");
   if(sw){
     var parts=sw.dataset.swap.split("-"),di=+parts[0],i=+parts[1],muscle=sw.dataset.muscle;
@@ -852,24 +1030,141 @@ $("planDays").addEventListener("click",function(e){
   plan.done[b.dataset.done]=!plan.done[b.dataset.done];
   save("kwameTrainingPlanV1",plan); renderPlan();
 });
-$("copyPlan").addEventListener("click",function(){
-  var sc=scheme(plan,week), lines=["Kwame Training. Week "+week+". "+phaseFor(week).name+"."];
+function planText(){
+  var sc=scheme(plan,week), wk=planWeeklySets();
+  var lines=["Kwame Training. 12 week plan.","Goal: "+$("planTitle").textContent+". "+plan.days+" days a week. About "+plan.minutes+" min. Kit: "+plan.kit+".",
+    "Week "+week+". "+phaseFor(week).name+". "+phaseFor(week).note,"Sets this week: "+wk.total+"."];
   SPLITS[plan.days].forEach(function(dayName,di){
     lines.push(""); lines.push("Day "+(di+1)+". "+dayName+".");
     var chosen=dayExercises(di,dayName);
-    TEMPLATES[dayName].forEach(function(m,i){
-      var ex=chosen[i];
-      lines.push("- "+ex[0]+". "+sc.sets+" x "+sc.reps+".");
+    TEMPLATES[dayName].slice(0,exercisesPerSession()).forEach(function(m,i){
+      lines.push("- "+chosen[i][0]+". "+setsFor(m,sc)+" x "+sc.reps+".");
     });
   });
-  var text=lines.join("\n");
+  return lines.join("\n");
+}
+function copyText(text,msg){
   if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(function(){toast("Week "+week+" copied.")},function(){toast("Copy failed on this browser.")});
+    navigator.clipboard.writeText(text).then(function(){toast(msg)},function(){toast("Copy failed on this browser.")});
   }else toast("Copy is not available here.");
+}
+$("copyPlan").addEventListener("click",function(){copyText(planText(),"Week "+week+" copied.")});
+$("sharePlan").addEventListener("click",function(){
+  var text=planText();
+  if(navigator.share){
+    navigator.share({title:"My 12 week training plan",text:text}).catch(function(){});
+  }else copyText(text,"Plan copied. Paste it anywhere to share.");
+});
+$("printPlan").addEventListener("click",function(){
+  var sheet=$("printSheet");
+  sheet.textContent=planText();
+  sheet.classList.add("open");
+  sheet.scrollIntoView({behavior:"smooth"});
+  toast("Print view ready. Use your browser print, Ctrl+P or Cmd+P.");
 });
 
 /* Log and progress */
 var log=load("kwameTrainingLogV1",[]);
+var unit=load("kwameTrainingUnitV1","kg")==="lb"?"lb":"kg";
+function toUnit(kg){return unit==="lb"?kg*2.20462:kg}
+function fromUnit(v){return unit==="lb"?v/2.20462:v}
+function fmtW(kg){var v=toUnit(Number(kg)||0);return (Math.round(v*10)/10).toLocaleString()+" "+unit}
+function fmtVol(kg){var v=toUnit(Number(kg)||0);return Math.round(v).toLocaleString()+" "+unit}
+function syncUnit(){
+  document.querySelectorAll("[data-unit]").forEach(function(b){b.classList.toggle("active",b.dataset.unit===unit)});
+  $("logKgLabel").textContent="Weight "+unit;
+  $("logKg").step=unit==="lb"?"1":"0.5";
+}
+document.querySelectorAll("[data-unit]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var cur=parseFloat($("logKg").value)||0;
+    var kg=fromUnit(cur);
+    unit=b.dataset.unit; save("kwameTrainingUnitV1",unit); syncUnit();
+    $("logKg").value=Math.round(toUnit(kg)*10)/10;
+    renderLog(); renderSuggestion();
+    toast("Weights now in "+unit+".");
+  });
+});
+function lastEntry(name){
+  return log.filter(function(x){return x.exercise===name})
+    .sort(function(a,b){return b.date.localeCompare(a.date)||b.id-a.id})[0]||null;
+}
+function renderSuggestion(){
+  var box=$("suggestBox"); if(!box)return;
+  var name=$("logExercise").value;
+  var ex=EX.find(function(e){return e[0]===name});
+  var last=lastEntry(name);
+  if(!last){
+    box.innerHTML="<b>First session? Start easy.</b><br>Use a light load. Leave 3 to 4 good reps in reserve. "
+      +"Add weight next time if form stayed clean."
+      +'<br><button type="button" class="small" id="easyStart" style="margin-top:8px">Use easy start</button>';
+    var btn=$("easyStart");
+    if(btn)btn.addEventListener("click",function(){
+      if(ex){$("logSets").value=Math.max(2,ex[3]-1);$("logReps").value=parseInt(ex[4],10)||8}
+      $("logKg").value=0;
+      toast("Easy start set. Keep it clean.");
+    });
+    return;
+  }
+  var top=ex?parseInt(String(ex[4]).split("-")[1],10)||parseInt(ex[4],10)||10:10;
+  var kg=Number(last.kg)||0, reps=Number(last.reps)||0, msg;
+  if(kg>0&&reps>=top){
+    var jump=ex&&ex[2]==="Barbell"?2.5:1;
+    msg="Next session try <b>"+fmtW(kg+jump)+"</b>. Last time was "+fmtW(kg)+" for "+reps+" reps.";
+  }else if(kg>0){
+    msg="Next session repeat <b>"+fmtW(kg)+"</b> and aim for "+Math.min(top,reps+1)+" reps. Last time was "+reps+" reps.";
+  }else{
+    msg="Next session aim for <b>"+(reps+1)+" reps</b> or add a little weight. Last time was "+reps+" reps with no added weight.";
+  }
+  box.innerHTML="<b>Suggested next load.</b><br>"+msg;
+}
+$("logExercise").addEventListener("change",renderSuggestion);
+function prefillLog(ex,sets,reps){
+  $("logExercise").value=ex[0];
+  if(sets)$("logSets").value=sets;
+  if(reps)$("logReps").value=reps;
+  var last=lastEntry(ex[0]);
+  $("logKg").value=last&&Number(last.kg)>0?Math.round(toUnit(Number(last.kg))*10)/10:0;
+  renderSuggestion();
+}
+function sessionExercises(di){
+  var dayName=SPLITS[plan.days][di], sc=scheme(plan,week);
+  return {dayName:dayName,sc:sc,chosen:dayExercises(di,dayName),
+    muscles:TEMPLATES[dayName].slice(0,exercisesPerSession())};
+}
+function startSession(di){
+  var ssn=sessionExercises(di), panel=$("sessionPanel");
+  panel.hidden=false;
+  panel.innerHTML="<h3>Today. Day "+(di+1)+" \u00b7 "+ssn.dayName+"</h3>"
+    +'<p class="note">Week '+week+". Tap Log on each exercise as you finish it. Weights use your last session.</p>"
+    +ssn.muscles.map(function(m,i){
+      var ex=ssn.chosen[i], last=lastEntry(ex[0]);
+      var hint=last&&Number(last.kg)>0?"Last: "+fmtW(last.kg):"First time. Start easy.";
+      return '<div class="log-item" style="margin-top:10px"><div><b>'+ex[0]+'</b><small>'+m+" \u00b7 "+setsFor(m,ssn.sc)+" x "+ssn.sc.reps+" \u00b7 "+hint+'</small></div>'
+        +'<button class="small primary" data-session-log="'+i+'" data-session-day="'+di+'">Log</button></div>';
+    }).join("")
+    +'<button class="small" id="sessionDone" style="margin-top:14px">Finish session</button>';
+  prefillLog(ssn.chosen[0],setsFor(ssn.muscles[0],ssn.sc),parseInt(ssn.sc.reps,10));
+  document.getElementById("log").scrollIntoView({behavior:"smooth"});
+  toast("Session started. "+ssn.chosen[0][0]+" is ready to log.");
+}
+function recordManually(di){
+  var ssn=sessionExercises(di);
+  prefillLog(ssn.chosen[0],setsFor(ssn.muscles[0],ssn.sc),parseInt(ssn.sc.reps,10));
+  document.getElementById("log").scrollIntoView({behavior:"smooth"});
+  toast("Record Day "+(di+1)+" manually below.");
+}
+$("sessionPanel").addEventListener("click",function(e){
+  if(e.target.id==="sessionDone"){
+    $("sessionPanel").hidden=true;
+    toast("Session finished. Good work.");
+    return;
+  }
+  var b=e.target.closest("[data-session-log]"); if(!b)return;
+  var ssn=sessionExercises(+b.dataset.sessionDay), i=+b.dataset.sessionLog;
+  prefillLog(ssn.chosen[i],setsFor(ssn.muscles[i],ssn.sc),parseInt(ssn.sc.reps,10));
+  $("logForm").scrollIntoView({behavior:"smooth"});
+});
 $("logDate").value=new Date().toISOString().slice(0,10);
 function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function muscleOf(name){var e=EX.find(function(x){return x[0]===name});return e?e[1]:"Full body"}
@@ -878,18 +1173,18 @@ function renderLog(){
   $("logCount").textContent=log.length?log.length+" entries logged":"No entries yet";
   $("logList").innerHTML=sorted.length?sorted.slice(0,30).map(function(x){
     var sets=Number(x.sets)||0,reps=Number(x.reps)||0,kg=Number(x.kg)||0,id=Number(x.id)||0;var vol=sets*reps*kg;
-    return '<div class="log-item"><div><b>'+esc(x.exercise)+'</b><small>'+esc(x.date)+' · '+muscleOf(x.exercise)+' · '+sets+' x '+reps+(kg?' · '+kg+' kg':' · no added weight')+(vol?' · '+vol.toLocaleString()+' kg volume':'')+(x.notes?' · '+esc(x.notes):'')+'</small></div><button class="small" data-del="'+id+'" aria-label="Delete entry">Delete</button></div>';
+    return '<div class="log-item"><div><b>'+esc(x.exercise)+'</b><small>'+esc(x.date)+' · '+muscleOf(x.exercise)+' · '+sets+' x '+reps+(kg?' · '+fmtW(kg):' · no added weight')+(vol?' · '+fmtVol(vol)+' volume':'')+(x.notes?' · '+esc(x.notes):'')+'</small></div><button class="small" data-del="'+id+'" aria-label="Delete entry">Delete</button></div>';
   }).join(""):'<div class="empty"><b>Your log is empty.</b><br>Add your first workout on the left. Small steps count.</div>';
   var todayStr=new Date().toISOString().slice(0,10);
   var todaySets=log.filter(function(x){return x.date===todayStr}).reduce(function(a,x){return a+(Number(x.sets)||0)},0);
   $("phoneSets").textContent=todaySets+" sets today";
   $("phoneToday").textContent=new Date().toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});
-  renderProgress();
+  renderProgress(); renderSuggestion();
 }
 $("logForm").addEventListener("submit",function(e){
   e.preventDefault();
   log.push({id:Date.now(),exercise:$("logExercise").value,date:$("logDate").value,
-    sets:+$("logSets").value,reps:+$("logReps").value,kg:+$("logKg").value||0,notes:$("logNotes").value.trim()});
+    sets:+$("logSets").value,reps:+$("logReps").value,kg:Math.round(fromUnit(+$("logKg").value||0)*10)/10,notes:$("logNotes").value.trim()});
   save("kwameTrainingLogV1",log); $("logNotes").value=""; renderLog();
   toast("Logged. Good work.");
 });
@@ -920,15 +1215,15 @@ function renderRM(){
     .sort(function(a,b){return a.date.localeCompare(b.date)});
   if(!entries.length){
     $("rmBest").textContent="No data yet";
-    $("rmChart").innerHTML='<p class="note">Log this exercise with kg to see your estimate.</p>';
+    $("rmChart").innerHTML='<p class="note">Log this exercise with weight to see your estimate.</p>';
     return;
   }
   var vals=entries.map(function(x){return {date:x.date,rm:Math.round(Number(x.kg)*(1+(Number(x.reps)||1)/30)*10)/10}});
   var best=Math.max.apply(null,vals.map(function(v){return v.rm}));
-  $("rmBest").textContent=best.toLocaleString()+" kg";
+  $("rmBest").textContent=fmtW(best);
   var show=vals.slice(-10), max=Math.max.apply(null,show.map(function(v){return v.rm}).concat([1]));
   $("rmChart").innerHTML=show.map(function(v){
-    return '<div class="rm-col"><span>'+v.rm+'</span><i style="height:'+Math.max(3,Math.round(v.rm/max*88))+'px"></i><span>'+esc(String(v.date).slice(5))+'</span></div>';
+    return '<div class="rm-col"><span>'+Math.round(toUnit(v.rm))+'</span><i style="height:'+Math.max(3,Math.round(v.rm/max*88))+'px"></i><span>'+esc(String(v.date).slice(5))+'</span></div>';
   }).join("");
 }
 $("rmExercise").addEventListener("change",renderRM);
@@ -938,7 +1233,7 @@ function renderProgress(){
   var last7=log.filter(function(x){return inRange(x,daysAgo(6),tomorrow)});
   var prev7=log.filter(function(x){return inRange(x,daysAgo(13),daysAgo(6))});
   var v=volume(last7), pv=volume(prev7);
-  $("vol7").textContent=v.toLocaleString()+" kg";
+  $("vol7").textContent=fmtVol(v);
   $("sets7").textContent=last7.reduce(function(s,x){return s+x.sets},0);
   $("sessions").textContent=new Set(log.map(function(x){return x.date})).size;
   $("statSets").textContent=log.reduce(function(s,x){return s+x.sets},0);
@@ -952,7 +1247,7 @@ function renderProgress(){
   $("muscleBars").innerHTML=rows.length?rows.map(function(m){
     return '<div class="bar-row"><span>'+m+'</span><span class="bar"><i style="width:'+Math.round(byMuscle[m]/max*100)+'%"></i></span><b>'+byMuscle[m]+' sets</b></div>';
   }).join(""):'<p class="note">No sets in the last 7 days yet.</p>';
-  $("totalVol").textContent=volume(log).toLocaleString()+" kg";
+  $("totalVol").textContent=fmtVol(volume(log));
   var dateSet=new Set(log.map(function(x){return x.date})), streak=0, cursor=new Date();cursor.setHours(0,0,0,0);
   if(!dateSet.has(cursor.toISOString().slice(0,10)))cursor.setDate(cursor.getDate()-1);
   while(dateSet.has(cursor.toISOString().slice(0,10))){streak++;cursor.setDate(cursor.getDate()-1)}
@@ -968,13 +1263,14 @@ function renderProgress(){
   }
   var bmax=Math.max.apply(null,buckets.concat([1]));
   $("weekChart").innerHTML=buckets.map(function(b,i){
-    var label=b?(chartMode==="volume"?Math.round(b/100)/10+"t":b):"";
+    var label=b?(chartMode==="volume"?(unit==="lb"?Math.round(toUnit(b)/1000)+"k lb":Math.round(b/100)/10+"t"):b):"";
     return '<div class="week-col"><span>'+label+'</span><i style="height:'+Math.max(3,Math.round(b/bmax*105))+'px"></i><span>'+(i===7?"Now":"-"+(7-i)+"w")+'</span></div>';
   }).join("");
   renderRM();
+  if(typeof renderExploreVolume==="function")renderExploreVolume();
 }
 $("exportBtn").addEventListener("click",function(){
-  var blob=new Blob([JSON.stringify({log:log,plan:plan},null,2)],{type:"application/json"});
+  var blob=new Blob([JSON.stringify({log:log,plan:plan,unit:unit,firstDay:firstDay},null,2)],{type:"application/json"});
   var a=document.createElement("a");a.href=URL.createObjectURL(blob);
   a.download="kwame-training-backup.json";a.click();URL.revokeObjectURL(a.href);
   toast("Backup downloaded.");
@@ -1000,8 +1296,10 @@ $("importFile").addEventListener("change",function(){
       var p=data.plan;
       plan={days:[2,3,4,5].indexOf(+p.days)>-1?+p.days:3,
         goal:["Muscle","Strength","Fitness"].indexOf(p.goal)>-1?p.goal:"Muscle",
-        kit:["All kit","Barbell","Dumbbells","Resistance bands","No equipment"].indexOf(p.kit)>-1?p.kit:"All kit",
+        kit:["Barbell","Dumbbells","Resistance bands","No equipment"].indexOf(p.kit)>-1?p.kit:"Dumbbells",
         level:["Beginner","Intermediate","Advanced"].indexOf(p.level)>-1?p.level:"Intermediate",
+        minutes:[30,45,60].indexOf(+p.minutes)>-1?+p.minutes:45,
+        focus:["Even","Legs","Upper"].indexOf(p.focus)>-1?p.focus:"Even",
         done:{},swaps:{}};
       if(p.done&&typeof p.done==="object")Object.keys(p.done).forEach(function(k){
         if(/^\d{1,2}-\d$/.test(k))plan.done[k]=!!p.done[k];
@@ -1010,6 +1308,8 @@ $("importFile").addEventListener("change",function(){
         if(/^\d{1,2}-\d-\d$/.test(k)&&EX.some(function(e){return e[0]===p.swaps[k]}))plan.swaps[k]=p.swaps[k];
       });
     }
+    if(data.unit==="kg"||data.unit==="lb"){unit=data.unit;save("kwameTrainingUnitV1",unit);syncUnit()}
+    if(data.firstDay&&typeof data.firstDay==="object"){firstDay={};Object.keys(data.firstDay).forEach(function(k){if(/^\d+$/.test(k))firstDay[k]=!!data.firstDay[k]});save("kwameFirstDayV1",firstDay);renderFirstDay()}
     save("kwameTrainingLogV1",log);save("kwameTrainingPlanV1",plan);
     renderLog();renderPlan();toast("Backup imported.");
   }).catch(function(){toast("That file did not work.")});
@@ -1031,7 +1331,134 @@ $("firstDay").addEventListener("click",function(e){
 });
 $("firstDayReset").addEventListener("click",function(){firstDay={};save("kwameFirstDayV1",firstDay);renderFirstDay()});
 
-renderExercises(); renderPlan(); renderLog(); renderMusclePanel(currentMuscle); renderFirstDay();
+
+/* My week view beside the body figure */
+var DETAIL_MUSCLES=["Chest","Back","Shoulders","Biceps","Triceps","Forearms","Abs","Obliques","Glutes","Quads","Hamstrings","Calves","Traps","Hip flexors","Inner thighs","Lower back","Shins"];
+function addDetailed(by,ex,sets){
+  function add(m,n){if(DETAIL_MUSCLES.indexOf(m)>-1)by[m]=(by[m]||0)+n}
+  if(ex[1]==="Full body"){add("Glutes",sets/2);add("Quads",sets/2);add("Chest",sets/2);add("Back",sets/2)}
+  else add(ex[1],sets);
+  String(ex[6]).split(",").forEach(function(part){
+    var m=part.trim();
+    if(m==="Lats")m="Back";
+    if(m==="Ankles")m="Shins";
+    add(m,sets/2);
+  });
+  if(/sumo|frog|cossack/i.test(ex[0]))add("Inner thighs",sets/2);
+  if(/deadlift|good morning|rack pull|superman/i.test(ex[0]))add("Lower back",sets/2);
+}
+function renderExploreVolume(){
+  var bars=$("exploreVolumeBars"); if(!bars||typeof log==="undefined")return;
+  var cut=daysAgo(6), tomorrow=new Date(); tomorrow.setHours(0,0,0,0); tomorrow.setDate(tomorrow.getDate()+1);
+  var recent=log.filter(function(x){return inRange(x,cut,tomorrow)});
+  var by={};
+  if(recent.length){
+    $("exploreVolumeTitle").textContent="Logged last 7 days";
+    $("exploreVolumeNote").textContent="Sets you logged in the last 7 days. Main muscle counts full. Helping muscles count half.";
+    recent.forEach(function(x){
+      var ex=EX.find(function(e){return e[0]===x.exercise});
+      if(ex)addDetailed(by,ex,Number(x.sets)||0);
+    });
+    var wk=planWeeklySets();
+    $("explorePlanVolume").textContent="Your plan for week "+week+" covers "+wk.total+" sets in total.";
+  }else{
+    $("exploreVolumeTitle").textContent="Planned this week";
+    $("exploreVolumeNote").textContent="Nothing logged in the last 7 days, so this is what your plan will cover. Main muscle counts full. Helping muscles count half.";
+    var sc=scheme(plan,week);
+    SPLITS[plan.days].forEach(function(dayName,di){
+      var chosen=dayExercises(di,dayName);
+      TEMPLATES[dayName].slice(0,exercisesPerSession()).forEach(function(m,i){
+        addDetailed(by,chosen[i],setsFor(m,sc));
+      });
+    });
+    $("explorePlanVolume").textContent="Week "+week+" of your plan. "+plan.days+" days. "+plan.kit+".";
+  }
+  var rows=DETAIL_MUSCLES.map(function(m){return {m:m,n:Math.round(by[m]||0)}})
+    .sort(function(a,b){return b.n-a.n||a.m.localeCompare(b.m)});
+  var max=Math.max.apply(null,rows.map(function(r){return r.n}).concat([1]));
+  bars.innerHTML=rows.map(function(r){
+    return '<div class="bar-row"><span>'+r.m+'</span><span class="bar"><i style="width:'+(r.n?Math.max(3,Math.round(r.n/max*100)):0)+'%"></i></span><b>'+r.n+' sets</b></div>';
+  }).join("");
+}
+document.querySelectorAll("[data-explore-view]").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll("[data-explore-view]").forEach(function(x){x.classList.toggle("active",x===b)});
+    var vol=b.dataset.exploreView==="volume";
+    $("exploreVolume").hidden=!vol;
+    $("exploreMuscle").hidden=vol;
+    if(vol)renderExploreVolume();
+  });
+});
+
+/* Free resources shelf */
+var RESOURCES=[
+ {cat:"Guides",title:"First session, easy load",mins:"3 min read",text:"Start light. Leave 3 to 4 reps in reserve. Learn the moves first.",action:"guide"},
+ {cat:"Guides",title:"How hard should a set feel?",mins:"2 min read",text:"Hard but clean. The last rep slows down. Form does not break.",action:"guide"},
+ {cat:"Guides",title:"No equipment at home",mins:"4 min read",text:"Push-ups, split squats, glute bridges and rows under a table.",action:"preset",preset:{kit:"No equipment",goal:"Fitness",days:3,minutes:30}},
+ {cat:"Programmes",title:"12 weeks, dumbbells",mins:"3 days a week",text:"Build muscle at home. 45 minute sessions. Swap any exercise.",action:"preset",preset:{kit:"Dumbbells",goal:"Muscle",days:3,minutes:45}},
+ {cat:"Programmes",title:"12 weeks, barbell strength",mins:"4 days a week",text:"Squat, press, row and hinge. Heavy sets. Long rests.",action:"preset",preset:{kit:"Barbell",goal:"Strength",days:4,minutes:60}},
+ {cat:"Programmes",title:"12 weeks, resistance bands",mins:"3 days a week",text:"Joint friendly training. Travels anywhere. No gym needed.",action:"preset",preset:{kit:"Resistance bands",goal:"Muscle",days:3,minutes:45}},
+ {cat:"Courses",title:"Squat and hinge basics",mins:"Short course",text:"Two patterns that build legs and glutes. Cues for every level.",action:"search",q:"squat"},
+ {cat:"Courses",title:"Push and pull basics",mins:"Short course",text:"Press, row and pull with clean form. Balance your upper body.",action:"search",q:"row"},
+ {cat:"Courses",title:"Core training basics",mins:"Short course",text:"Brace, curl and carry. Ten minutes at the end of a session.",action:"muscle",muscle:"Abs"},
+ {cat:"Videos",title:"Watch. Goblet Squat demo",mins:"Animated demo",text:"See the squat pattern move. Down slow. Drive up strong.",action:"demo",ex:"Goblet Squat"},
+ {cat:"Videos",title:"Watch. Push-Up demo",mins:"Animated demo",text:"See the push pattern move. Body in one line.",action:"demo",ex:"Push-Up"},
+ {cat:"Videos",title:"Watch. Romanian Deadlift demo",mins:"Animated demo",text:"See the hinge pattern move. Hips back. Snap forward.",action:"demo",ex:"Dumbbell Romanian Deadlift"}
+];
+var resCat="All";
+function renderResources(){
+  var cats=["All","Guides","Programmes","Courses","Videos"];
+  $("resFilters").innerHTML=cats.map(function(c){
+    var n=c==="All"?RESOURCES.length:RESOURCES.filter(function(r){return r.cat===c}).length;
+    return '<button class="small'+(resCat===c?" active":"")+'" data-res-cat="'+c+'">'+c+' <span class="n">'+n+'</span></button>';
+  }).join("");
+  var list=RESOURCES.filter(function(r){return resCat==="All"||r.cat===resCat});
+  $("resShelf").innerHTML=list.map(function(r,i){
+    return '<article class="res-card"><span><span class="tag lime">'+r.cat+'</span> <span class="tag">'+r.mins+'</span></span><h3>'+r.title+'</h3><p>'+r.text+'</p><button class="small primary" data-res="'+RESOURCES.indexOf(r)+'">Open free</button></article>';
+  }).join("");
+}
+$("resFilters").addEventListener("click",function(e){
+  var b=e.target.closest("[data-res-cat]"); if(!b)return;
+  resCat=b.dataset.resCat; renderResources();
+});
+$("resShelf").addEventListener("click",function(e){
+  var b=e.target.closest("[data-res]"); if(!b)return;
+  var r=RESOURCES[+b.dataset.res];
+  if(r.action==="guide")document.getElementById("guide").scrollIntoView({behavior:"smooth"});
+  else if(r.action==="preset"){
+    plan=buildPlanData();
+    Object.keys(r.preset).forEach(function(k){plan[k]=r.preset[k]});
+    save("kwameTrainingPlanV1",plan); week=1; renderPlan();
+    document.getElementById("plan").scrollIntoView({behavior:"smooth"});
+    toast("Programme loaded into your plan.");
+  }
+  else if(r.action==="search"){
+    $("search").value=r.q; showLimit=60; renderExercises();
+    document.getElementById("exercises").scrollIntoView({behavior:"smooth"});
+  }
+  else if(r.action==="muscle"){
+    setMuscle(r.muscle,true);
+  }
+  else if(r.action==="demo"){
+    openExercise(EX.find(function(x){return x[0]===r.ex}));
+  }
+});
+
+/* Add to home screen */
+var deferredInstall=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredInstall=e});
+$("installBtn").addEventListener("click",function(){
+  if(deferredInstall){
+    var showInstall=deferredInstall.prompt.bind(deferredInstall);
+    showInstall();
+    deferredInstall.userChoice.then(function(){deferredInstall=null});
+  }else{
+    toast("Use the steps below for your phone.");
+    $("installBtn").scrollIntoView({behavior:"smooth",block:"center"});
+  }
+});
+
+syncUnit(); renderResources(); renderExercises(); renderPlan(); renderLog(); renderMusclePanel(currentMuscle); renderFirstDay(); renderExploreVolume();
 </script>
 </body>
 </html>
