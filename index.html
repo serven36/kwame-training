@@ -1,0 +1,1081 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Kwame Training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#14101d; --surface:#211a30; --surface2:#2e2442; --ink:#f5f0fb; --muted:#bdaed2;
+  --line:#42335e; --accent:#ff7a59; --accent2:#ffb199; --accent-ink:#2a120b;
+  --lime:#7ef0c9; --dark:#0d0a15; --warn:#fbbf24; --shadow:0 14px 34px rgba(0,0,0,.38);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Barlow,system-ui,sans-serif;font-size:17px;line-height:1.45;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.02;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(2.6rem,8vw,5.2rem);font-weight:900;text-transform:uppercase}
+h2{font-size:clamp(1.8rem,5vw,2.7rem);font-weight:800}
+h3{font-size:1.15rem}
+p{margin:.5rem 0}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select,input,summary{min-height:44px}
+button{cursor:pointer;border:0;border-radius:999px;padding:.65rem 1.1rem;font-weight:700;background:var(--surface2);color:var(--ink)}
+button:hover{filter:brightness(1.05)}
+button.primary{background:var(--accent);color:var(--accent-ink)}
+button.dark{background:var(--dark);color:#eef5ec}
+button.small{min-height:40px;padding:.45rem .8rem;font-size:.92rem}
+button.active{background:var(--accent);color:var(--accent-ink)}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);padding:.65rem .8rem}
+label{font-weight:700;font-size:.92rem;display:block;margin-bottom:.3rem}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 70px}
+.hero{background:var(--dark);color:#eef5ec;border-radius:0 0 34px 34px;padding:34px 0 28px;overflow:hidden;position:relative}
+.hero:before{content:"";position:absolute;right:-70px;top:-90px;width:320px;height:320px;border:42px solid rgba(255,122,89,.24);border-radius:50%}
+.hero .wrap{padding-bottom:0;position:relative}
+.eyebrow{color:var(--lime);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.82rem}
+.hero p{max-width:620px;color:#cfc2e2;font-size:1.12rem}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:10px 14px;min-width:118px}
+.stat b{display:block;font-family:Archivo;font-size:1.5rem;color:var(--lime)}
+.stat span{font-size:.86rem;color:#cfc2e2}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);padding:10px 0}
+nav .wrap{padding-bottom:0;display:flex;gap:8px;flex-wrap:wrap}
+nav a{flex:0 0 auto;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:700;min-height:44px;display:flex;align-items:center}
+section{padding:34px 0 8px;scroll-margin-top:76px}
+.lead{color:var(--muted);max-width:680px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:16px}
+.explore{grid-template-columns:1fr 1fr;align-items:start}
+.figures{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}
+.figures figure{margin:0}
+.figures figcaption{font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:.8rem;color:var(--muted)}
+.body-svg{width:100%;max-width:230px;height:auto}
+.base{fill:var(--surface2);stroke:var(--line);stroke-width:1.5}
+.skin{fill:#c9a184;stroke:var(--line)}
+.muscle{fill:var(--accent);opacity:.5;stroke:var(--surface);stroke-width:1.5;cursor:pointer;transition:opacity .15s}
+.muscle:hover,.muscle:focus,.muscle.selected{opacity:1;outline:none}
+.muscle.selected{stroke:var(--ink);stroke-width:2.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:.92rem}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;margin:18px 0}
+.count{font-weight:700;color:var(--muted)}
+.ex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.ex-card{text-align:left;border-radius:20px;background:var(--surface);border:1px solid var(--line);padding:16px;min-height:150px;display:flex;flex-direction:column;gap:7px;box-shadow:var(--shadow)}
+.ex-card:hover{border-color:var(--accent)}
+.tag{display:inline-block;background:var(--surface2);border-radius:999px;padding:2px 9px;font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.tag.lime{background:var(--lime);color:#07352a}
+.ex-card .meta{color:var(--muted);font-size:.94rem;margin-top:auto}
+.plan-controls{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.weeks{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}
+.weeks button{width:46px;padding:.55rem 0}
+.phase{background:var(--dark);color:#eef5ec;border-radius:18px;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.phase b{color:var(--lime)}
+.days{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px}
+.day-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.day ol{margin:10px 0 0;padding-left:22px}
+.day li{margin:7px 0}
+.day li span{color:var(--muted);font-size:.93rem;display:block}
+.done{opacity:.72}
+.done h3{text-decoration:line-through}
+.log-grid{grid-template-columns:380px 1fr;align-items:start}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid .full{grid-column:1/-1}
+.log-list{display:grid;gap:10px;margin-top:14px}
+.log-item{display:flex;justify-content:space-between;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px 15px;align-items:center}
+.log-item small{color:var(--muted);display:block}
+.empty{border:1.5px dashed var(--line);border-radius:18px;padding:22px;text-align:center;color:var(--muted)}
+.progress-grid{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}
+.big{font-family:Archivo;font-size:2.2rem;font-weight:900}
+.bar-row{display:grid;grid-template-columns:105px 1fr 52px;gap:10px;align-items:center;margin:8px 0;font-size:.95rem}
+.bar{height:14px;background:var(--surface2);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:999px;min-width:2px}
+.week-chart{display:flex;align-items:end;gap:8px;height:150px;margin-top:16px;border-bottom:2px solid var(--line);padding:0 4px}
+.week-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:6px;font-size:.78rem;color:var(--muted)}
+.week-col i{display:block;width:100%;max-width:46px;background:var(--accent);border-radius:8px 8px 0 0;min-height:3px}
+.guide-grid{grid-template-columns:1fr 1fr;align-items:start}
+.check{list-style:none;padding:0;margin:12px 0}
+.check li{padding:10px 0 10px 38px;position:relative;border-bottom:1px solid var(--line)}
+.check li:before{content:"✓";position:absolute;left:0;top:8px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:900}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:700;display:flex;align-items:center}
+details p{color:var(--muted)}
+.modal{position:fixed;inset:0;background:rgba(8,12,9,.66);z-index:50;display:none;align-items:end;justify-content:center;padding:14px}
+.modal.open{display:flex}
+.sheet{background:var(--surface);color:var(--ink);width:min(620px,100%);border-radius:26px;padding:24px;max-height:88vh;overflow:auto}
+.sheet .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.kv div{background:var(--surface2);border-radius:14px;padding:12px}
+.kv b{display:block}
+.kv span{font-size:.85rem;color:var(--muted)}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--dark);color:#eef5ec;padding:12px 18px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.note{font-size:.9rem;color:var(--muted)}
+footer{color:var(--muted);padding:36px 0 0;font-size:.94rem}
+@media(max-width:860px){
+  nav{position:static}
+  .explore,.log-grid,.guide-grid{grid-template-columns:1fr}
+  .ex-grid{grid-template-columns:repeat(2,1fr)}
+  .plan-controls{grid-template-columns:1fr 1fr}
+  .progress-grid{grid-template-columns:1fr}
+  .days{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .wrap{padding-left:14px;padding-right:14px}
+  .filters{grid-template-columns:1fr}
+  .ex-grid{grid-template-columns:1fr}
+  .ex-card{min-height:0}
+  .figures{grid-template-columns:1fr 1fr}
+  .kv{grid-template-columns:1fr 1fr}
+  .stat{min-width:calc(50% - 6px);flex:1}
+  .card{padding:16px}
+}
+
+.viewer-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.viewer-controls .spacer{flex:1}
+#stage{cursor:grab;touch-action:pan-y;user-select:none;min-height:340px;align-items:start}
+#stage:active{cursor:grabbing}
+#stage figure{display:none}
+#stage figure.shown{display:block}
+.body-svg{transition:transform .35s ease;transform-origin:50% 45%}
+.drag-hint{text-align:center;color:var(--muted);font-size:.9rem;margin-top:6px}
+.lib-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.lib-links button{background:transparent;border:1.5px solid var(--line)}
+.swap-btn{min-height:36px;padding:.25rem .65rem;font-size:.85rem;margin-top:4px}
+.day li b{display:inline}
+.palette{position:fixed;inset:0;background:rgba(6,4,12,.72);z-index:70;display:none;align-items:start;justify-content:center;padding:12vh 14px 14px}
+.palette.open{display:flex}
+.palette-box{background:var(--surface);border:1px solid var(--line);border-radius:22px;width:min(620px,100%);padding:16px;box-shadow:var(--shadow)}
+.palette-box input{font-size:1.1rem}
+.palette-list{display:grid;gap:6px;margin-top:12px;max-height:46vh;overflow:auto}
+.palette-list button{text-align:left;border-radius:14px;background:var(--surface2);display:flex;justify-content:space-between;gap:10px}
+.palette-list button.sel{outline:2.5px solid var(--accent)}
+kbd{background:var(--surface2);border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 7px;font-family:inherit;font-weight:700}
+.demo-box{background:var(--dark);border:1px solid var(--line);border-radius:20px;padding:12px;text-align:center;margin-top:14px}
+.demo-box svg{width:190px;max-width:70vw;height:auto}
+.demo-box .limb{stroke:var(--ink);stroke-width:8;stroke-linecap:round;fill:none}
+.demo-box .head{fill:#c9a184}
+.demo-box .weight{fill:var(--accent)}
+.demo-box .floor{stroke:var(--line);stroke-width:4;stroke-linecap:round}
+@keyframes demoBob{0%,100%{transform:translateY(0)}50%{transform:translateY(16px)}}
+@keyframes demoArm{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-52deg)}}
+@keyframes demoArmUp{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-128deg)}}
+@keyframes demoLean{0%,100%{transform:rotate(0deg)}50%{transform:rotate(24deg)}}
+@keyframes demoLeg{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-26deg)}}
+.demo-figure .upper{transform-origin:100px 96px}
+.demo-figure .arm{transform-origin:100px 58px}
+.demo-figure .leg{transform-origin:100px 96px}
+.demo-squat .upper,.demo-squat .leg{animation:demoBob 1.6s ease-in-out infinite}
+.demo-hinge .upper{animation:demoLean 1.8s ease-in-out infinite}
+.demo-push .arm{animation:demoArm 1.4s ease-in-out infinite}
+.demo-pull .arm{animation:demoArmUp 1.6s ease-in-out infinite}
+.demo-curl .arm{animation:demoArmUp 1.3s ease-in-out infinite}
+.demo-core .upper{animation:demoBob 2s ease-in-out infinite}
+.demo-leg .leg{animation:demoLeg 1.4s ease-in-out infinite}
+.demo-carry .leg{animation:demoLeg .9s ease-in-out infinite}
+.phone{border:6px solid #050308;border-radius:38px;padding:18px 16px 20px;box-shadow:var(--shadow)}
+.phone-bar{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.86rem;font-weight:700;margin-bottom:12px}
+.phone-bar .dot{width:54px;height:7px;border-radius:99px;background:#050308;display:inline-block}
+.check-toggle{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border-radius:16px;margin:8px 0;background:var(--surface2)}
+.check-toggle .box{flex:0 0 auto;width:28px;height:28px;border-radius:9px;border:2px solid var(--muted);display:grid;place-items:center;font-weight:900;color:var(--accent-ink)}
+.check-toggle.done .box{background:var(--lime);border-color:var(--lime)}
+.check-toggle.done span:last-child{text-decoration:line-through;color:var(--muted)}
+.rm-bars{display:flex;align-items:end;gap:7px;height:130px;border-bottom:2px solid var(--line);margin-top:14px;padding:0 4px}
+.rm-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:5px;font-size:.76rem;color:var(--muted)}
+.rm-col i{display:block;width:100%;max-width:42px;background:var(--lime);border-radius:8px 8px 0 0;min-height:3px}
+.toggle-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Kwame Training</div>
+    <h1>Train with<br>a plan.</h1>
+    <p>Pick a muscle. Find an exercise. Build 12 weeks. Log every set.</p>
+    <div class="stats">
+      <div class="stat"><b>72</b><span>exercises</span></div>
+      <div class="stat"><b>12</b><span>muscle groups</span></div>
+      <div class="stat"><b>12</b><span>week plan</span></div>
+      <div class="stat"><b id="statSets">0</b><span>sets logged</span></div>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Sections"><div class="wrap">
+  <a href="#explore">Muscles</a><a href="#exercises">Exercises</a><a href="#plan">12 week plan</a><a href="#log">Log</a><a href="#progress">Progress</a><a href="#guide">Guide</a><button id="paletteBtn" type="button">Search <kbd>Ctrl K</kbd></button>
+</div></nav>
+
+<main class="wrap">
+<section id="explore">
+  <h2>Explore muscles</h2>
+  <p class="lead">Drag the body to rotate it. Tap a muscle. The list will filter for you.</p>
+  <div class="grid explore" style="margin-top:16px">
+    <div class="card">
+      <div class="viewer-controls" aria-label="Body viewer controls">
+        <button class="small view-btn active" data-viewbtn="front">Front</button>
+        <button class="small view-btn" data-viewbtn="side">Side</button>
+        <button class="small view-btn" data-viewbtn="back">Back</button>
+        <span class="spacer"></span>
+        <button class="small" id="rotateBtn" aria-label="Pause rotation">Pause</button>
+        <button class="small" id="zoomOut" aria-label="Zoom out">Zoom -</button>
+        <button class="small" id="zoomIn" aria-label="Zoom in">Zoom +</button>
+      </div>
+      <div class="figures" id="stage" aria-label="Drag left or right to rotate the body">
+        <figure>
+          <svg class="body-svg" viewBox="0 0 200 340" role="group" aria-label="Front muscle diagram">
+            <circle class="skin" cx="100" cy="26" r="17"/>
+            <rect class="skin" x="91" y="40" width="18" height="16" rx="5"/>
+            <path class="base" d="M62 54 Q100 44 138 54 L130 154 Q100 166 70 154 Z"/>
+            <rect class="base" x="34" y="66" width="20" height="92" rx="10" transform="rotate(7 44 112)"/>
+            <rect class="base" x="146" y="66" width="20" height="92" rx="10" transform="rotate(-7 156 112)"/>
+            <rect class="base" x="66" y="150" width="68" height="34" rx="12"/>
+            <rect class="base" x="67" y="178" width="29" height="122" rx="13"/>
+            <rect class="base" x="104" y="178" width="29" height="122" rx="13"/>
+            <ellipse class="skin" cx="80" cy="312" rx="15" ry="7"/><ellipse class="skin" cx="120" cy="312" rx="15" ry="7"/>
+            <circle class="muscle" data-muscle="Shoulders" cx="57" cy="62" r="15"><title>Shoulders</title></circle>
+            <circle class="muscle" data-muscle="Shoulders" cx="143" cy="62" r="15"><title>Shoulders</title></circle>
+            <ellipse class="muscle" data-muscle="Chest" cx="81" cy="84" rx="18" ry="14"><title>Chest</title></ellipse>
+            <ellipse class="muscle" data-muscle="Chest" cx="119" cy="84" rx="18" ry="14"><title>Chest</title></ellipse>
+            <ellipse class="muscle" data-muscle="Biceps" cx="42" cy="92" rx="9" ry="19" transform="rotate(7 42 92)"><title>Biceps</title></ellipse>
+            <ellipse class="muscle" data-muscle="Biceps" cx="158" cy="92" rx="9" ry="19" transform="rotate(-7 158 92)"><title>Biceps</title></ellipse>
+            <ellipse class="muscle" data-muscle="Forearms" cx="38" cy="132" rx="8" ry="20" transform="rotate(7 38 132)"><title>Forearms</title></ellipse>
+            <ellipse class="muscle" data-muscle="Forearms" cx="162" cy="132" rx="8" ry="20" transform="rotate(-7 162 132)"><title>Forearms</title></ellipse>
+            <rect class="muscle" data-muscle="Abs" x="84" y="104" width="32" height="44" rx="9"><title>Abs</title></rect>
+            <ellipse class="muscle" data-muscle="Quads" cx="81" cy="212" rx="13" ry="30"><title>Quads</title></ellipse>
+            <ellipse class="muscle" data-muscle="Quads" cx="119" cy="212" rx="13" ry="30"><title>Quads</title></ellipse>
+            <ellipse class="muscle" data-muscle="Calves" cx="81" cy="272" rx="11" ry="22"><title>Calves</title></ellipse>
+            <ellipse class="muscle" data-muscle="Calves" cx="119" cy="272" rx="11" ry="22"><title>Calves</title></ellipse>
+          </svg>
+          <figcaption>Front</figcaption>
+        </figure>
+        <figure>
+          <svg class="body-svg" viewBox="0 0 200 340" role="group" aria-label="Back muscle diagram">
+            <circle class="skin" cx="100" cy="26" r="17"/>
+            <rect class="skin" x="91" y="40" width="18" height="16" rx="5"/>
+            <path class="base" d="M62 54 Q100 44 138 54 L130 154 Q100 166 70 154 Z"/>
+            <rect class="base" x="34" y="66" width="20" height="92" rx="10" transform="rotate(7 44 112)"/>
+            <rect class="base" x="146" y="66" width="20" height="92" rx="10" transform="rotate(-7 156 112)"/>
+            <rect class="base" x="66" y="150" width="68" height="34" rx="12"/>
+            <rect class="base" x="67" y="178" width="29" height="122" rx="13"/>
+            <rect class="base" x="104" y="178" width="29" height="122" rx="13"/>
+            <ellipse class="skin" cx="80" cy="312" rx="15" ry="7"/><ellipse class="skin" cx="120" cy="312" rx="15" ry="7"/>
+            <circle class="muscle" data-muscle="Shoulders" cx="57" cy="62" r="15"><title>Shoulders</title></circle>
+            <circle class="muscle" data-muscle="Shoulders" cx="143" cy="62" r="15"><title>Shoulders</title></circle>
+            <path class="muscle" data-muscle="Back" d="M76 58 L124 58 L100 92 Z"><title>Traps and upper back</title></path>
+            <path class="muscle" data-muscle="Back" d="M70 88 Q92 96 96 128 Q78 132 70 116 Z"><title>Lats</title></path>
+            <path class="muscle" data-muscle="Back" d="M130 88 Q108 96 104 128 Q122 132 130 116 Z"><title>Lats</title></path>
+            <ellipse class="muscle" data-muscle="Triceps" cx="42" cy="92" rx="9" ry="19" transform="rotate(7 42 92)"><title>Triceps</title></ellipse>
+            <ellipse class="muscle" data-muscle="Triceps" cx="158" cy="92" rx="9" ry="19" transform="rotate(-7 158 92)"><title>Triceps</title></ellipse>
+            <ellipse class="muscle" data-muscle="Forearms" cx="38" cy="132" rx="8" ry="20" transform="rotate(7 38 132)"><title>Forearms</title></ellipse>
+            <ellipse class="muscle" data-muscle="Forearms" cx="162" cy="132" rx="8" ry="20" transform="rotate(-7 162 132)"><title>Forearms</title></ellipse>
+            <ellipse class="muscle" data-muscle="Glutes" cx="83" cy="166" rx="16" ry="15"><title>Glutes</title></ellipse>
+            <ellipse class="muscle" data-muscle="Glutes" cx="117" cy="166" rx="16" ry="15"><title>Glutes</title></ellipse>
+            <ellipse class="muscle" data-muscle="Hamstrings" cx="81" cy="214" rx="13" ry="29"><title>Hamstrings</title></ellipse>
+            <ellipse class="muscle" data-muscle="Hamstrings" cx="119" cy="214" rx="13" ry="29"><title>Hamstrings</title></ellipse>
+            <ellipse class="muscle" data-muscle="Calves" cx="81" cy="272" rx="11" ry="22"><title>Calves</title></ellipse>
+            <ellipse class="muscle" data-muscle="Calves" cx="119" cy="272" rx="11" ry="22"><title>Calves</title></ellipse>
+          </svg>
+          <figcaption>Back</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="card">
+      <h3 id="muscleTitle">All muscles</h3>
+      <p id="muscleText">Start with big moves. Squat. Hinge. Push. Pull. Then add smaller work.</p>
+      <div class="chips" id="muscleChips"></div>
+      <div id="musclePanel" style="margin-top:14px"></div>
+      <p class="note" style="margin-top:14px">Tip. Train each muscle twice a week if you can recover.</p>
+    </div>
+  </div>
+</section>
+
+<section id="exercises">
+  <h2>Exercise library</h2>
+  <p class="lead">Search by name. Filter by muscle or kit. Tap a card for cues.</p>
+  <div class="filters">
+    <div><label for="search">Search</label><input id="search" type="search" placeholder="Try row, squat, curl"></div>
+    <div><label for="muscleFilter">Muscle</label><select id="muscleFilter"></select></div>
+    <div><label for="equipFilter">Equipment</label><select id="equipFilter"></select></div>
+    <div><label for="sortSel">Sort</label><select id="sortSel"><option value="name">Name A to Z</option><option value="sets">Most sets</option><option value="muscle">Muscle group</option></select></div>
+  </div>
+  <div class="lib-links" aria-label="Library quick links">
+    <button class="small" data-lib="all">All exercises</button>
+    <button class="small" data-lib="Bodyweight">Bodyweight only</button>
+    <button class="small" data-lib="Dumbbell">Dumbbell only</button>
+    <button class="small" data-lib="Barbell">Barbell only</button>
+    <button class="small" data-lib="full">Full body</button>
+  </div>
+  <div class="count" id="count" style="margin-top:12px"></div>
+  <div class="ex-grid" id="exGrid"></div>
+</section>
+
+<section id="plan">
+  <h2>12 week plan builder</h2>
+  <p class="lead">Pick your days. Pick your goal. Your plan saves in this browser only.</p>
+  <div class="card" style="margin-top:16px">
+    <div class="plan-controls">
+      <div><label for="daysSel">Days each week</label><select id="daysSel"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+      <div><label for="goalSel">Goal</label><select id="goalSel"><option>Muscle</option><option>Strength</option><option>Fitness</option></select></div>
+      <div><label for="kitSel">Kit you have</label><select id="kitSel"><option>Gym</option><option>Dumbbells</option><option>Bodyweight</option></select></div>
+      <div><label for="levelSel">Level</label><select id="levelSel"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+      <button class="primary" id="buildPlan">Build my 12 weeks</button>
+      <button id="copyPlan">Copy this week</button>
+    </div>
+    <div class="weeks" id="weekBtns" aria-label="Choose week"></div>
+    <div class="phase" id="phaseBox"></div>
+    <div class="days" id="planDays"></div>
+  </div>
+</section>
+
+<section id="log">
+  <h2>Workout log</h2>
+  <p class="lead">Log sets, reps and kg. Saves in this browser only. Export a backup now and then.</p>
+  <div class="grid log-grid" style="margin-top:16px">
+    <form class="card phone" id="logForm">
+      <div class="phone-bar"><span id="phoneToday">Today</span><span class="dot"></span><span id="phoneSets">0 sets today</span></div>
+      <div class="form-grid">
+        <div class="full"><label for="logExercise">Exercise</label><select id="logExercise" required></select></div>
+        <div><label for="logDate">Date</label><input id="logDate" type="date" required></div>
+        <div><label for="logKg">Weight kg</label><input id="logKg" type="number" min="0" step="0.5" value="0"></div>
+        <div><label for="logSets">Sets</label><input id="logSets" type="number" min="1" max="20" value="3" required></div>
+        <div><label for="logReps">Reps each set</label><input id="logReps" type="number" min="1" max="100" value="10" required></div>
+        <div class="full"><label for="logNotes">Notes</label><input id="logNotes" type="text" placeholder="Felt strong. Last set hard."></div>
+      </div>
+      <button class="primary" type="submit" style="width:100%;margin-top:16px">Add to log</button>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button type="button" class="small" id="exportBtn">Export backup</button>
+        <button type="button" class="small" id="importBtn">Import backup</button>
+        <input type="file" id="importFile" accept="application/json" hidden>
+      </div>
+    </form>
+    <div>
+      <div class="count" id="logCount"></div>
+      <div class="log-list" id="logList"></div>
+    </div>
+  </div>
+</section>
+
+<section id="progress">
+  <h2>Progress</h2>
+  <p class="lead">Volume is sets times reps times kg. Watch the trend. Ignore one bad week.</p>
+  <div class="grid progress-grid" style="margin-top:16px">
+    <div class="card"><span class="tag lime">Last 7 days</span><div class="big" id="vol7">0 kg</div><p class="note" id="volCompare">Log a workout to start.</p></div>
+    <div class="card"><span class="tag lime">Sets</span><div class="big" id="sets7">0</div><p class="note">Sets in the last 7 days.</p></div>
+    <div class="card"><span class="tag lime">Sessions</span><div class="big" id="sessions">0</div><p class="note">Training days logged in total.</p></div>
+    <div class="card"><span class="tag lime">Streak</span><div class="big" id="streak">0 days</div><p class="note">Days in a row with a log entry.</p></div>
+    <div class="card"><span class="tag lime">Total volume</span><div class="big" id="totalVol">0 kg</div><p class="note">All time. Every entry counts.</p></div>
+  </div>
+  <div class="grid guide-grid" style="margin-top:16px">
+    <div class="card"><h3>Sets by muscle. Last 7 days.</h3><div id="muscleBars" style="margin-top:12px"></div></div>
+    <div class="card"><h3 id="chartTitle">Weekly volume. Last 8 weeks.</h3>
+      <div class="toggle-row" role="group" aria-label="Chart type">
+        <button class="small chart-toggle active" data-chart="volume">Volume</button>
+        <button class="small chart-toggle" data-chart="sets">Sets</button>
+        <button class="small chart-toggle" data-chart="sessions">Sessions</button>
+      </div>
+      <div class="week-chart" id="weekChart"></div><p class="note">Each bar is 7 days. Newest on the right.</p></div>
+  </div>
+<div class="card" style="margin-top:16px"><h3>Estimated 1RM</h3>
+    <p class="note">Best estimate from your logged sets. Formula uses weight and reps.</p>
+    <div style="max-width:420px;margin-top:10px"><label for="rmExercise">Exercise</label><select id="rmExercise"></select></div>
+    <div class="big" id="rmBest" style="margin-top:12px">No data yet</div>
+    <div class="rm-bars" id="rmChart"></div>
+  </div>
+</section>
+
+<section id="guide">
+  <h2>Guide</h2>
+  <p class="lead">Simple rules. Follow them most weeks. Progress will come.</p>
+  <div class="grid guide-grid" style="margin-top:16px">
+    <div class="card">
+      <h3>First day checklist</h3>
+      <p class="note" id="firstDayCount"></p>
+      <div id="firstDay"></div>
+      <button class="small" id="firstDayReset" style="margin-top:8px">Reset checklist</button>
+    </div>
+    <div class="card">
+      <h3>Session checklist</h3>
+      <ul class="check">
+        <li>Warm up for 5 minutes. Easy bike or brisk walk.</li>
+        <li>Do one light set first. Then build up.</li>
+        <li>Leave 1 to 3 good reps in reserve.</li>
+        <li>Rest 2 to 3 minutes on big lifts.</li>
+        <li>Add a rep or a little weight each week.</li>
+        <li>Stop if pain is sharp. Get advice if it lasts.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Questions</h3>
+      <details><summary>How heavy should it feel?</summary><p>Hard but clean. The last rep should slow down. Form should not break.</p></details>
+      <details><summary>When do I add weight?</summary><p>Hit the top reps on all sets. Then add the smallest jump next time.</p></details>
+      <details><summary>What is week 12 for?</summary><p>It is a deload. Use half the sets. Use lighter weight. Come back fresh.</p></details>
+      <details><summary>How much protein?</summary><p>Aim for a palm of protein at each meal. Sleep well too. Both help recovery.</p></details>
+      <details><summary>Where is my log saved?</summary><p>In this browser only. Use Export backup to keep a copy. Import it on a new device.</p></details>
+    </div>
+  </div>
+</section>
+<footer>Kwame Training. Personal use. Train smart. Rest well.</footer>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="sheet">
+    <span class="tag lime" id="modalTag"></span>
+    <h2 id="modalTitle" style="margin-top:10px"></h2>
+    <p id="modalCue"></p>
+    <div class="demo-box">
+      <div id="demoFigure"></div>
+      <b id="demoLabel"></b>
+      <p class="note" id="demoTempo" style="margin:2px 0 4px"></p>
+    </div>
+    <div class="kv">
+      <div><span>Main muscle</span><b id="modalMuscle"></b></div>
+      <div><span>Also works</span><b id="modalSecond"></b></div>
+      <div><span>Equipment</span><b id="modalEquip"></b></div>
+      <div><span>Sets</span><b id="modalSets"></b></div>
+      <div><span>Reps</span><b id="modalReps"></b></div>
+      <div><span>Rest</span><b id="modalRest"></b></div>
+    </div>
+    <p class="note">Use clean form. Stop the set if form breaks.</p>
+    <div class="row">
+      <button class="primary" id="modalLog">Log this exercise</button>
+      <button id="modalClose">Close</button>
+    </div>
+  </div>
+</div>
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Search exercises">
+  <div class="palette-box">
+    <label for="paletteInput">Search exercises</label>
+    <input id="paletteInput" type="search" placeholder="Type row, squat, curl" autocomplete="off">
+    <div class="palette-list" id="paletteList"></div>
+    <p class="note">Use arrow keys. Press Enter to open. Press Esc to close.</p>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// name, muscle, equipment, sets, reps, cue, also works
+var EX=[
+["Barbell Bench Press","Chest","Barbell",4,"5-8","Feet planted. Bar to mid chest. Press up and back.","Triceps, Shoulders"],
+["Incline Dumbbell Press","Chest","Dumbbell",3,"8-12","Bench at a low angle. Elbows at 45 degrees.","Shoulders, Triceps"],
+["Push-Up","Chest","Bodyweight",3,"10-20","Body in one line. Chest to a fist height.","Triceps, Abs"],
+["Cable Fly","Chest","Cable",3,"12-15","Soft elbows. Hug a big tree. Squeeze hard.","Shoulders"],
+["Machine Chest Press","Chest","Machine",3,"8-12","Seat so handles sit at chest height.","Triceps"],
+["Dips","Chest","Bodyweight",3,"6-12","Lean forward a little. Stop at shoulder depth.","Triceps, Shoulders"],
+["Deadlift","Back","Barbell",4,"3-6","Bar close. Push the floor away. Lock hips.","Glutes, Hamstrings"],
+["Pull-Up","Back","Bodyweight",4,"5-10","Full hang. Chest to bar. Control the drop.","Biceps, Forearms"],
+["Barbell Row","Back","Barbell",4,"6-10","Hinge to 45 degrees. Row to your belt line.","Biceps, Traps"],
+["Lat Pulldown","Back","Cable",3,"8-12","Chest tall. Pull elbows down to ribs.","Biceps"],
+["Seated Cable Row","Back","Cable",3,"10-14","Sit tall. Squeeze shoulder blades together.","Biceps, Traps"],
+["One-Arm Dumbbell Row","Back","Dumbbell",3,"8-12","Flat back. Row to your hip. No twist.","Biceps"],
+["Overhead Press","Shoulders","Barbell",4,"5-8","Glutes tight. Bar close to face. Press tall.","Triceps, Abs"],
+["Dumbbell Shoulder Press","Shoulders","Dumbbell",3,"8-12","Start at ear height. Press without shrugging.","Triceps"],
+["Lateral Raise","Shoulders","Dumbbell",3,"12-18","Lead with elbows. Stop at shoulder height.","Traps"],
+["Cable Lateral Raise","Shoulders","Cable",3,"12-15","Cable behind you. Raise slow. Lower slower.","Traps"],
+["Face Pull","Shoulders","Cable",3,"12-15","Pull to forehead. Thumbs point back.","Traps, Back"],
+["Pike Push-Up","Shoulders","Bodyweight",3,"6-12","Hips high. Head between hands. Press tall.","Triceps, Chest"],
+["Barbell Curl","Biceps","Barbell",3,"8-12","Elbows pinned. No swing. Full stretch.","Forearms"],
+["Incline Dumbbell Curl","Biceps","Dumbbell",3,"10-14","Arms hang back. Curl without elbows moving.","Forearms"],
+["Hammer Curl","Biceps","Dumbbell",3,"10-14","Palms face in. Control every rep.","Forearms"],
+["Cable Curl","Biceps","Cable",3,"12-15","Step back. Keep tension at the stretch.","Forearms"],
+["Preacher Curl","Biceps","Machine",3,"10-14","Upper arms fixed. Slow on the way down.","Forearms"],
+["Chin-Up","Biceps","Bodyweight",3,"5-10","Palms to you. Full hang each rep.","Back"],
+["Close-Grip Bench Press","Triceps","Barbell",4,"6-10","Hands shoulder width. Elbows tucked in.","Chest, Shoulders"],
+["Cable Pushdown","Triceps","Cable",3,"10-15","Elbows at sides. Lock out fully.","Shoulders"],
+["Overhead Cable Extension","Triceps","Cable",3,"10-14","Elbows narrow. Deep stretch behind head.","Shoulders"],
+["Skull Crusher","Triceps","Barbell",3,"8-12","Upper arms still. Bar to forehead.","Chest"],
+["Bench Dip","Triceps","Bodyweight",3,"10-18","Chest tall. Elbows point back.","Chest, Shoulders"],
+["Diamond Push-Up","Triceps","Bodyweight",3,"8-16","Hands under chest. Body in one line.","Chest"],
+["Wrist Curl","Forearms","Dumbbell",3,"12-18","Forearms on bench. Curl with wrists only.","Biceps"],
+["Reverse Curl","Forearms","Barbell",3,"10-14","Palms down. Elbows pinned to sides.","Biceps"],
+["Farmer Carry","Forearms","Dumbbell",3,"30-45 sec","Tall chest. Heavy bells. Short quick steps.","Traps, Abs"],
+["Dead Hang","Forearms","Bodyweight",3,"20-45 sec","Full grip. Shoulders down. Breathe slow.","Back"],
+["Plate Pinch Hold","Forearms","Bodyweight",3,"20-40 sec","Pinch two plates. Thumb on one side.","Biceps"],
+["Cable Wrist Extension","Forearms","Cable",3,"12-16","Light weight. Lift knuckles up slow.","Biceps"],
+["Cable Crunch","Abs","Cable",3,"10-15","Curl ribs to hips. Hips stay still.","Obliques"],
+["Hanging Knee Raise","Abs","Bodyweight",3,"10-16","No swing. Curl knees up slow.","Hip flexors"],
+["Dead Bug","Abs","Bodyweight",3,"8-12 each","Low back pressed down. Move slow.","Hip flexors"],
+["Plank","Abs","Bodyweight",3,"30-60 sec","Glutes tight. Ribs down. Breathe.","Shoulders"],
+["Russian Twist","Abs","Dumbbell",3,"10-14 each","Chest tall. Turn from the ribs.","Obliques"],
+["Ab Wheel Rollout","Abs","Bodyweight",3,"6-12","Glutes tight. Roll only as far as you control.","Lats, Shoulders"],
+["Hip Thrust","Glutes","Barbell",4,"6-10","Chin tucked. Lock out with glutes. Pause.","Hamstrings"],
+["Romanian Deadlift","Glutes","Barbell",4,"6-10","Hips back. Bar skims legs. Soft knees.","Hamstrings, Back"],
+["Glute Bridge","Glutes","Bodyweight",3,"12-18","Pause at top. Ribs down. Squeeze hard.","Hamstrings"],
+["Cable Kickback","Glutes","Cable",3,"12-15","Hips square. Kick back, not up.","Hamstrings"],
+["Bulgarian Split Squat","Glutes","Dumbbell",3,"8-12 each","Torso tall. Front foot flat. Slow drop.","Quads"],
+["Kettlebell Swing","Glutes","Kettlebell",4,"12-20","Snap hips. Bell floats. Arms are ropes.","Hamstrings, Back"],
+["Barbell Squat","Quads","Barbell",4,"5-8","Brace hard. Knees track over toes.","Glutes, Abs"],
+["Leg Press","Quads","Machine",3,"8-12","Feet flat. Deep but controlled reps.","Glutes"],
+["Walking Lunge","Quads","Dumbbell",3,"10-14 each","Long step. Torso tall. Push through heel.","Glutes"],
+["Leg Extension","Quads","Machine",3,"12-16","Pause at top. Lower slow each rep.","Hip flexors"],
+["Goblet Squat","Quads","Dumbbell",3,"10-15","Elbows inside knees. Chest tall.","Glutes, Abs"],
+["Hack Squat","Quads","Machine",3,"8-12","Full foot on plate. Control the depth.","Glutes"],
+["Nordic Curl","Hamstrings","Bodyweight",3,"4-8","Hips straight. Lower as slow as you can.","Glutes, Calves"],
+["Lying Leg Curl","Hamstrings","Machine",3,"10-14","Hips pressed down. Squeeze at top.","Calves"],
+["Seated Leg Curl","Hamstrings","Machine",3,"10-14","Lean forward a little. Full stretch.","Calves"],
+["Stiff-Leg Deadlift","Hamstrings","Dumbbell",3,"8-12","Hips back. Feel the stretch. Flat back.","Glutes, Back"],
+["Sliding Leg Curl","Hamstrings","Bodyweight",3,"8-12","Hips high. Slide heels in slow.","Glutes"],
+["Good Morning","Hamstrings","Barbell",3,"8-12","Light bar. Hips back. Brace hard.","Glutes, Back"],
+["Standing Calf Raise","Calves","Machine",4,"8-14","Full stretch. Pause at top. No bounce.","Ankles"],
+["Seated Calf Raise","Calves","Machine",3,"12-18","Slow reps. Deep stretch each time.","Ankles"],
+["Single-Leg Calf Raise","Calves","Bodyweight",3,"10-16 each","Use a step. Full range. Hold a wall.","Ankles"],
+["Donkey Calf Raise","Calves","Machine",3,"10-15","Hips hinged. Stretch then squeeze.","Hamstrings"],
+["Smith Calf Raise","Calves","Machine",3,"10-14","Balls of feet on a block. Slow tempo.","Ankles"],
+["Jump Rope","Calves","Bodyweight",3,"45-60 sec","Light feet. Small jumps. Stay tall.","Quads"],
+["Clean and Press","Full body","Barbell",4,"4-6","Explode up. Catch soft. Press tall.","Shoulders, Glutes"],
+["Turkish Get-Up","Full body","Kettlebell",3,"4-6 each","Eyes on bell. Move slow. Own each step.","Shoulders, Abs"],
+["Burpee","Full body","Bodyweight",3,"10-16","Chest to floor. Jump tall each rep.","Chest, Quads"],
+["Sled Push","Full body","Machine",4,"20-30 m","Low body angle. Drive through the floor.","Quads, Glutes"],
+["Battle Ropes","Full body","Cable",4,"30 sec","Athletic stance. Fast waves. Brace core.","Shoulders, Abs"],
+["Bear Crawl","Full body","Bodyweight",3,"20-30 m","Knees hover. Hips level. Small steps.","Abs, Shoulders"]
+];
+var MUSCLE_INFO={
+"All":"Start with big moves. Squat. Hinge. Push. Pull. Then add smaller work.",
+"Chest":"Press and fly work. Keep shoulders down and back.",
+"Back":"Rows and pulldowns. Think elbows to ribs.",
+"Shoulders":"Press heavy. Raise light and strict.",
+"Biceps":"Elbows still. Full stretch. No swinging.",
+"Triceps":"Lock out fully. Keep elbows tucked.",
+"Forearms":"Grip work helps every pull. Train it last.",
+"Abs":"Curl ribs to hips. Brace like a plank.",
+"Glutes":"Hinge and thrust. Squeeze at lockout.",
+"Quads":"Squat deep and controlled. Knees track toes.",
+"Hamstrings":"Hinge plus curls. Both matter.",
+"Calves":"Full stretch. Pause at top. No bounce.",
+"Full body":"Big moves. High effort. Great for fitness."
+};
+var $=function(id){return document.getElementById(id)};
+var muscles=["All"].concat(Array.from(new Set(EX.map(function(e){return e[1]}))));
+var equips=["All"].concat(Array.from(new Set(EX.map(function(e){return e[2]}))).sort());
+var currentMuscle="All", modalExercise=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2600)}
+function fillSelect(el,items){el.innerHTML=items.map(function(x){return '<option>'+x+'</option>'}).join("")}
+fillSelect($("muscleFilter"),muscles); fillSelect($("equipFilter"),equips);
+$("logExercise").innerHTML=EX.map(function(e){return '<option value="'+e[0]+'">'+e[0]+' ('+e[1]+')</option>'}).join("");
+$("muscleChips").innerHTML=muscles.map(function(m){return '<button class="chip'+(m==="All"?" active":"")+'" data-chip="'+m+'">'+m+'</button>'}).join("");
+
+function setMuscle(m,scroll){
+  currentMuscle=m; $("muscleFilter").value=m;
+  $("muscleTitle").textContent=m==="All"?"All muscles":m;
+  $("muscleText").textContent=MUSCLE_INFO[m]||"";
+  document.querySelectorAll(".muscle").forEach(function(s){s.classList.toggle("selected",s.dataset.muscle===m)});
+  document.querySelectorAll("[data-chip]").forEach(function(c){c.classList.toggle("active",c.dataset.chip===m)});
+  renderExercises(); renderMusclePanel(m);
+  if(scroll) document.getElementById("exercises").scrollIntoView({behavior:"smooth"});
+}
+document.querySelectorAll(".muscle").forEach(function(s){
+  s.setAttribute("tabindex","0"); s.setAttribute("role","button"); s.setAttribute("aria-label",s.dataset.muscle+" exercises");
+  s.addEventListener("click",function(){setMuscle(s.dataset.muscle,true)});
+  s.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();setMuscle(s.dataset.muscle,true)}});
+});
+$("muscleChips").addEventListener("click",function(e){var b=e.target.closest("[data-chip]");if(b)setMuscle(b.dataset.chip,false)});
+$("muscleFilter").addEventListener("change",function(){setMuscle(this.value,false)});
+$("equipFilter").addEventListener("change",renderExercises);
+$("search").addEventListener("input",renderExercises);
+$("sortSel").addEventListener("change",renderExercises);
+document.querySelector(".lib-links").addEventListener("click",function(e){
+  var b=e.target.closest("[data-lib]"); if(!b)return;
+  var v=b.dataset.lib;
+  if(v==="all"){setMuscle("All",false);$("equipFilter").value="All";}
+  else if(v==="full"){setMuscle("Full body",false);$("equipFilter").value="All";}
+  else{setMuscle("All",false);$("equipFilter").value=v;}
+  renderExercises();
+  document.getElementById("exercises").scrollIntoView({behavior:"smooth"});
+});
+
+function renderExercises(){
+  var q=$("search").value.trim().toLowerCase(), eq=$("equipFilter").value;
+  var list=EX.filter(function(e){
+    return (currentMuscle==="All"||e[1]===currentMuscle)&&(eq==="All"||e[2]===eq)&&
+      (!q||(e[0]+" "+e[1]+" "+e[2]+" "+e[6]).toLowerCase().indexOf(q)>-1);
+  });
+  var sort=$("sortSel")?$("sortSel").value:"name";
+  list=list.slice().sort(function(a,b){
+    if(sort==="sets")return b[3]-a[3]||a[0].localeCompare(b[0]);
+    if(sort==="muscle")return a[1].localeCompare(b[1])||a[0].localeCompare(b[0]);
+    return a[0].localeCompare(b[0]);
+  });
+  $("count").textContent=list.length+" of 72 exercises";
+  $("exGrid").innerHTML=list.length?list.map(function(e){
+    return '<button class="ex-card" data-ex="'+e[0]+'"><span><span class="tag lime">'+e[1]+'</span> <span class="tag">'+e[2]+'</span></span><h3>'+e[0]+'</h3><span>'+e[5]+'</span><span class="meta">'+e[3]+' sets · '+e[4]+' reps · also '+e[6]+'</span></button>';
+  }).join(""):'<div class="empty">No match. Clear the search or pick other kit.</div>';
+}
+function patternFor(name){
+  var n=name.toLowerCase();
+  if(/squat|lunge|leg press|split/.test(n))return["squat","Squat pattern","Down slow. Drive up strong."];
+  if(/deadlift|swing|thrust|bridge|good morning|kickback/.test(n))return["hinge","Hinge pattern","Hips back. Snap hips forward."];
+  if(/curl|chin/.test(n))return["curl","Curl pattern","Elbows still. Squeeze at top."];
+  if(/row|pull|face pull|hang/.test(n))return["pull","Pull pattern","Pull to your body. Control the return."];
+  if(/plank|bug|twist|crunch|rollout|raise|crawl/.test(n))return["core","Core pattern","Brace hard. Move slow."];
+  if(/calf|jump|extension|curl/.test(n))return["leg","Leg pattern","Full stretch. Pause. Squeeze."];
+  if(/carry|hold|rope|sled|burpee|get-up|clean/.test(n))return["carry","Full body pattern","Stay tall. Keep moving."];
+  return["push","Push pattern","Press away. Lower with control."];
+}
+function demoSVG(pattern){
+  return '<svg class="demo-figure demo-'+pattern+'" viewBox="0 0 200 190" role="img" aria-label="Animated movement demo">'
+  +'<line class="floor" x1="25" y1="172" x2="175" y2="172"/>'
+  +'<g class="leg"><line class="limb" x1="100" y1="96" x2="82" y2="132"/><line class="limb" x1="82" y1="132" x2="80" y2="170"/></g>'
+  +'<g class="leg"><line class="limb" x1="100" y1="96" x2="120" y2="132"/><line class="limb" x1="120" y1="132" x2="124" y2="170"/></g>'
+  +'<g class="upper"><circle class="head" cx="100" cy="34" r="15"/>'
+  +'<line class="limb" x1="100" y1="50" x2="100" y2="98"/>'
+  +'<g class="arm"><line class="limb" x1="100" y1="58" x2="132" y2="84"/><circle class="weight" cx="138" cy="88" r="11"/></g>'
+  +'<g class="arm"><line class="limb" x1="100" y1="58" x2="70" y2="86"/></g></g></svg>';
+}
+function openExercise(ex){
+  if(!ex)return;
+  modalExercise=ex;
+  $("modalTag").textContent=ex[1]+" \u00b7 "+ex[2];
+  $("modalTitle").textContent=ex[0]; $("modalCue").textContent=ex[5];
+  $("modalMuscle").textContent=ex[1]; $("modalSecond").textContent=ex[6];
+  $("modalEquip").textContent=ex[2]; $("modalSets").textContent=ex[3];
+  $("modalReps").textContent=ex[4];
+  $("modalRest").textContent=(ex[3]>=4?"2-3 min":"60-90 sec");
+  var pat=patternFor(ex[0]);
+  $("demoFigure").innerHTML=demoSVG(pat[0]);
+  $("demoLabel").textContent=pat[1];
+  $("demoTempo").textContent=pat[2];
+  $("modal").classList.add("open");
+}
+$("exGrid").addEventListener("click",function(e){
+  var card=e.target.closest("[data-ex]"); if(!card)return;
+  openExercise(EX.find(function(x){return x[0]===card.dataset.ex}));
+});
+$("modalClose").addEventListener("click",function(){$("modal").classList.remove("open")});
+$("modal").addEventListener("click",function(e){if(e.target===this)this.classList.remove("open")});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")$("modal").classList.remove("open")});
+$("modalLog").addEventListener("click",function(){
+  if(!modalExercise)return;
+  $("logExercise").value=modalExercise[0]; $("logSets").value=modalExercise[3]; $("logReps").value=parseInt(modalExercise[4],10)||10;
+  $("modal").classList.remove("open");
+  document.getElementById("log").scrollIntoView({behavior:"smooth"});
+  toast(modalExercise[0]+" ready to log.");
+});
+
+
+/* Rotating body viewer */
+function renderMusclePanel(m){
+  var box=$("musclePanel"); if(!box)return;
+  var list=m==="All"?EX:EX.filter(function(e){return e[1]===m});
+  var kits=Array.from(new Set(list.map(function(e){return e[2]}))).join(", ");
+  var sets7=0;
+  if(typeof log!=="undefined"&&Array.isArray(log)){
+    var cut=new Date();cut.setDate(cut.getDate()-6);
+    log.forEach(function(x){if(new Date(x.date+"T00:00:00")>=cut&&(m==="All"||muscleOf(x.exercise)===m))sets7+=Number(x.sets)||0});
+  }
+  box.innerHTML='<p><b>'+list.length+' exercises.</b> Kit: '+kits+'.</p>'
+    +'<p class="note">Sets logged in last 7 days: <b>'+sets7+'</b>. Aim for 10 to 16 hard sets a week.</p>'
+    +'<div class="chips">'+list.slice(0,3).map(function(e){
+        return '<button class="chip" data-quick="'+e[0]+'">'+e[0]+'</button>';
+      }).join("")+'</div>';
+}
+$("musclePanel").addEventListener("click",function(e){
+  var b=e.target.closest("[data-quick]"); if(!b)return;
+  openExercise(EX.find(function(x){return x[0]===b.dataset.quick}));
+});
+(function(){
+  var stage=$("stage"), figs=stage.querySelectorAll("figure");
+  figs[0].dataset.view="front"; figs[1].dataset.view="back";
+  var side=document.createElement("figure"); side.dataset.view="side";
+  side.innerHTML='<svg class="body-svg" viewBox="0 0 200 340" role="group" aria-label="Side muscle diagram">'
+    +'<circle class="skin" cx="104" cy="26" r="17"/><rect class="skin" x="96" y="40" width="16" height="16" rx="5"/>'
+    +'<path class="base" d="M82 54 Q112 48 120 66 L112 154 Q94 162 84 150 Z"/>'
+    +'<rect class="base" x="88" y="66" width="19" height="92" rx="10" transform="rotate(4 97 112)"/>'
+    +'<rect class="base" x="76" y="150" width="52" height="34" rx="12"/>'
+    +'<rect class="base" x="82" y="178" width="27" height="122" rx="13"/>'
+    +'<rect class="base" x="104" y="178" width="24" height="122" rx="12" opacity=".65"/>'
+    +'<ellipse class="skin" cx="98" cy="312" rx="17" ry="7"/>'
+    +'<circle class="muscle" data-muscle="Shoulders" cx="100" cy="64" r="14"><title>Shoulders</title></circle>'
+    +'<ellipse class="muscle" data-muscle="Chest" cx="114" cy="86" rx="9" ry="15"><title>Chest</title></ellipse>'
+    +'<ellipse class="muscle" data-muscle="Back" cx="88" cy="92" rx="8" ry="20"><title>Back</title></ellipse>'
+    +'<ellipse class="muscle" data-muscle="Biceps" cx="102" cy="94" rx="7" ry="17"><title>Biceps</title></ellipse>'
+    +'<ellipse class="muscle" data-muscle="Triceps" cx="90" cy="94" rx="6" ry="17"><title>Triceps</title></ellipse>'
+    +'<ellipse class="muscle" data-muscle="Forearms" cx="100" cy="134" rx="7" ry="19"><title>Forearms</title></ellipse>'
+    +'<rect class="muscle" data-muscle="Abs" x="104" y="106" width="13" height="40" rx="6"><title>Abs</title></rect>'
+    +'<ellipse class="muscle" data-muscle="Glutes" cx="86" cy="166" rx="13" ry="15"><title>Glutes</title></ellipse>'
+    +'<ellipse class="muscle" data-muscle="Quads" cx="104" cy="212" rx="10" ry="29"><title>Quads</title></ellipse>'
+    +'<ellipse class="muscle" data-muscle="Hamstrings" cx="88" cy="214" rx="9" ry="28"><title>Hamstrings</title></ellipse>'
+    +'<ellipse class="muscle" data-muscle="Calves" cx="92" cy="272" rx="10" ry="22"><title>Calves</title></ellipse>'
+    +'</svg><figcaption>Side</figcaption>';
+  stage.insertBefore(side,figs[1]);
+  stage.style.gridTemplateColumns="1fr";
+  side.querySelectorAll(".muscle").forEach(function(el){
+    el.setAttribute("tabindex","0");el.setAttribute("role","button");
+    el.setAttribute("aria-label",el.dataset.muscle+" exercises");
+    el.addEventListener("click",function(){setMuscle(el.dataset.muscle,true)});
+    el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();setMuscle(el.dataset.muscle,true)}});
+  });
+  var order=["front","side","back","side"], idx=0, zoom=1, timer=null;
+  function show(i){
+    idx=((i%order.length)+order.length)%order.length;
+    var view=order[idx];
+    stage.querySelectorAll("figure").forEach(function(f){f.classList.toggle("shown",f.dataset.view===view)});
+    document.querySelectorAll("[data-viewbtn]").forEach(function(b){b.classList.toggle("active",b.dataset.viewbtn===view)});
+  }
+  function setZoom(z){
+    zoom=Math.min(1.7,Math.max(.65,z));
+    stage.querySelectorAll(".body-svg").forEach(function(el){el.style.transform="scale("+zoom+")"});
+  }
+  function play(){
+    if(timer)return;
+    timer=setInterval(function(){show(idx+1)},2800);
+    $("rotateBtn").textContent="Pause";$("rotateBtn").setAttribute("aria-label","Pause rotation");
+  }
+  function pause(){
+    clearInterval(timer);timer=null;
+    $("rotateBtn").textContent="Play";$("rotateBtn").setAttribute("aria-label","Play rotation");
+  }
+  document.querySelectorAll("[data-viewbtn]").forEach(function(b){
+    b.addEventListener("click",function(){pause();show(order.indexOf(b.dataset.viewbtn))});
+  });
+  $("rotateBtn").addEventListener("click",function(){timer?pause():play()});
+  $("zoomIn").addEventListener("click",function(){setZoom(zoom+.15)});
+  $("zoomOut").addEventListener("click",function(){setZoom(zoom-.15)});
+  var startX=null;
+  stage.addEventListener("pointerdown",function(e){startX=e.clientX});
+  stage.addEventListener("pointerup",function(e){
+    if(startX===null)return;
+    var dx=e.clientX-startX; startX=null;
+    if(Math.abs(dx)>45){pause();show(idx+(dx<0?1:-1))}
+  });
+  show(0); setZoom(1);
+  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)play(); else pause();
+})();
+
+/* Search palette */
+var paletteSel=0, paletteList=[];
+function renderPalette(){
+  var q=$("paletteInput").value.trim().toLowerCase();
+  paletteList=EX.filter(function(e){return !q||(e[0]+" "+e[1]+" "+e[2]).toLowerCase().indexOf(q)>-1}).slice(0,8);
+  paletteSel=Math.min(paletteSel,Math.max(0,paletteList.length-1));
+  $("paletteList").innerHTML=paletteList.length?paletteList.map(function(e,i){
+    return '<button data-pal="'+e[0]+'" class="'+(i===paletteSel?"sel":"")+'"><span>'+e[0]+'</span><span class="tag">'+e[1]+'</span></button>';
+  }).join(""):'<p class="note">No match. Try another word.</p>';
+}
+function openPalette(){$("palette").classList.add("open");paletteSel=0;$("paletteInput").value="";renderPalette();setTimeout(function(){$("paletteInput").focus()},30)}
+function closePalette(){$("palette").classList.remove("open")}
+$("paletteBtn").addEventListener("click",openPalette);
+$("paletteInput").addEventListener("input",function(){paletteSel=0;renderPalette()});
+$("paletteList").addEventListener("click",function(e){
+  var b=e.target.closest("[data-pal]");if(!b)return;closePalette();
+  openExercise(EX.find(function(x){return x[0]===b.dataset.pal}));
+});
+$("palette").addEventListener("click",function(e){if(e.target===this)closePalette()});
+document.addEventListener("keydown",function(e){
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openPalette();return}
+  if(!$("palette").classList.contains("open"))return;
+  if(e.key==="Escape")closePalette();
+  if(e.key==="ArrowDown"){e.preventDefault();paletteSel=Math.min(paletteList.length-1,paletteSel+1);renderPalette()}
+  if(e.key==="ArrowUp"){e.preventDefault();paletteSel=Math.max(0,paletteSel-1);renderPalette()}
+  if(e.key==="Enter"&&paletteList[paletteSel]){closePalette();openExercise(paletteList[paletteSel])}
+});
+
+/* Plan builder */
+var TEMPLATES={
+"Full Body A":["Quads","Chest","Back","Hamstrings","Shoulders","Abs"],
+"Full Body B":["Glutes","Back","Chest","Quads","Biceps","Triceps"],
+"Push":["Chest","Chest","Shoulders","Shoulders","Triceps","Triceps"],
+"Pull":["Back","Back","Back","Biceps","Biceps","Forearms"],
+"Legs":["Quads","Hamstrings","Glutes","Quads","Calves","Abs"],
+"Upper":["Chest","Back","Shoulders","Back","Biceps","Triceps"],
+"Lower":["Quads","Hamstrings","Glutes","Calves","Abs","Quads"]
+};
+var SPLITS={2:["Full Body A","Full Body B"],3:["Push","Pull","Legs"],4:["Upper","Lower","Upper","Lower"],5:["Push","Pull","Legs","Upper","Lower"]};
+var plan=load("kwameTrainingPlanV1",null);
+var week=1;
+function load(k,f){try{var v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function phaseFor(w){
+  if(w<=4)return{name:"Base",note:"Learn the moves. Leave 3 reps in reserve.",rpe:"RPE 7"};
+  if(w<=8)return{name:"Build",note:"Add reps or weight. Leave 2 reps in reserve.",rpe:"RPE 8"};
+  if(w<=11)return{name:"Push",note:"Hard sets. Leave 1 rep in reserve.",rpe:"RPE 9"};
+  return{name:"Deload",note:"Half the sets. Light weight. Recover well.",rpe:"RPE 5"};
+}
+function pickExercise(muscle,kit,seed){
+  var pool=EX.filter(function(e){return e[1]===muscle});
+  var ok=pool.filter(function(e){
+    if(kit==="Gym")return true;
+    if(kit==="Dumbbells")return e[2]==="Dumbbell"||e[2]==="Bodyweight"||e[2]==="Kettlebell";
+    return e[2]==="Bodyweight";
+  });
+  if(!ok.length)ok=pool;
+  return ok[Math.abs(seed)%ok.length];
+}
+function buildPlanData(){
+  return {days:+$("daysSel").value,goal:$("goalSel").value,kit:$("kitSel").value,level:$("levelSel").value,done:(plan&&plan.done)||{},swaps:(plan&&plan.swaps)||{}};
+}
+function alternatives(muscle,kit){
+  var pool=EX.filter(function(e){return e[1]===muscle});
+  var ok=pool.filter(function(e){
+    if(kit==="Gym")return true;
+    if(kit==="Dumbbells")return e[2]==="Dumbbell"||e[2]==="Bodyweight"||e[2]==="Kettlebell";
+    return e[2]==="Bodyweight";
+  });
+  return ok.length?ok:pool;
+}
+function planExercise(di,i,muscle){
+  var key=week+"-"+di+"-"+i;
+  if(plan&&plan.swaps&&plan.swaps[key]){
+    var found=EX.find(function(e){return e[0]===plan.swaps[key]});
+    if(found)return found;
+  }
+  return pickExercise(muscle,plan.kit,week*7+di*13+i*3);
+}
+function dayExercises(di,dayName){
+  var used={},out=[];
+  TEMPLATES[dayName].forEach(function(m,i){
+    var ex=planExercise(di,i,m);
+    if(used[ex[0]]){
+      var pool=alternatives(m,plan.kit);
+      var start=pool.findIndex(function(x){return x[0]===ex[0]});
+      for(var k=1;k<=pool.length;k++){
+        var cand=pool[(start+k)%pool.length];
+        if(!used[cand[0]]){ex=cand;break}
+      }
+    }
+    used[ex[0]]=1;out.push(ex);
+  });
+  return out;
+}
+function scheme(p,w){
+  var base=p.goal==="Strength"?{sets:4,reps:"5"}:p.goal==="Fitness"?{sets:3,reps:"12"}:{sets:3,reps:"10"};
+  if(p.level==="Beginner")base.sets=Math.max(2,base.sets-1);
+  if(p.level==="Advanced")base.sets+=1;
+  if(w===12)base.sets=Math.max(1,Math.round(base.sets/2));
+  return base;
+}
+function renderPlan(){
+  if(!plan)plan=buildPlanData();
+  $("daysSel").value=plan.days;$("goalSel").value=plan.goal;$("kitSel").value=plan.kit;$("levelSel").value=plan.level;
+  $("weekBtns").innerHTML=Array.from({length:12},function(_,i){
+    return '<button data-week="'+(i+1)+'" class="'+(week===i+1?"active":"")+'" aria-label="Week '+(i+1)+'">'+(i+1)+'</button>';
+  }).join("");
+  var ph=phaseFor(week), sc=scheme(plan,week);
+  $("phaseBox").innerHTML='<span><b>Week '+week+' · '+ph.name+'</b><br>'+ph.note+'</span><span><b>'+ph.rpe+'</b><br>'+sc.sets+' sets · '+sc.reps+' reps</span>';
+  var split=SPLITS[plan.days];
+  $("planDays").innerHTML=split.map(function(dayName,di){
+    var key=week+"-"+di, done=!!plan.done[key];
+    var chosen=dayExercises(di,dayName);
+    var items=TEMPLATES[dayName].map(function(m,i){
+      var ex=chosen[i];
+      return '<li><b>'+ex[0]+'</b> <button class="swap-btn" data-swap="'+di+'-'+i+'" data-muscle="'+m+'" aria-label="Swap '+ex[0]+'">Swap</button><span>'+m+' · '+ex[2]+' · '+sc.sets+' x '+sc.reps+'</span></li>';
+    }).join("");
+    return '<div class="day'+(done?" done":"")+'"><div class="day-head"><h3>Day '+(di+1)+' · '+dayName+'</h3><button class="small '+(done?"active":"")+'" data-done="'+key+'">'+(done?"Done ✓":"Mark done")+'</button></div><ol>'+items+'</ol></div>';
+  }).join("");
+}
+$("buildPlan").addEventListener("click",function(){
+  var keepDone=plan?plan.done:{};
+  plan=buildPlanData(); plan.done=keepDone; save("kwameTrainingPlanV1",plan); week=1; renderPlan();
+  toast("12 week plan built. Week 1 is ready.");
+});
+["daysSel","goalSel","kitSel","levelSel"].forEach(function(id){
+  $(id).addEventListener("change",function(){
+    plan=buildPlanData(); save("kwameTrainingPlanV1",plan); renderPlan();
+  });
+});
+$("weekBtns").addEventListener("click",function(e){var b=e.target.closest("[data-week]");if(b){week=+b.dataset.week;renderPlan()}});
+$("planDays").addEventListener("click",function(e){
+  var sw=e.target.closest("[data-swap]");
+  if(sw){
+    var parts=sw.dataset.swap.split("-"),di=+parts[0],i=+parts[1],muscle=sw.dataset.muscle;
+    var cur=dayExercises(di,SPLITS[plan.days][di])[i], pool=alternatives(muscle,plan.kit);
+    var next=pool[(pool.findIndex(function(x){return x[0]===cur[0]})+1)%pool.length];
+    if(!plan.swaps)plan.swaps={};
+    plan.swaps[week+"-"+di+"-"+i]=next[0];
+    save("kwameTrainingPlanV1",plan); renderPlan();
+    toast("Swapped to "+next[0]+".");
+    return;
+  }
+  var b=e.target.closest("[data-done]"); if(!b)return;
+  plan.done[b.dataset.done]=!plan.done[b.dataset.done];
+  save("kwameTrainingPlanV1",plan); renderPlan();
+});
+$("copyPlan").addEventListener("click",function(){
+  var sc=scheme(plan,week), lines=["Kwame Training. Week "+week+". "+phaseFor(week).name+"."];
+  SPLITS[plan.days].forEach(function(dayName,di){
+    lines.push(""); lines.push("Day "+(di+1)+". "+dayName+".");
+    var chosen=dayExercises(di,dayName);
+    TEMPLATES[dayName].forEach(function(m,i){
+      var ex=chosen[i];
+      lines.push("- "+ex[0]+". "+sc.sets+" x "+sc.reps+".");
+    });
+  });
+  var text=lines.join("\n");
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast("Week "+week+" copied.")},function(){toast("Copy failed on this browser.")});
+  }else toast("Copy is not available here.");
+});
+
+/* Log and progress */
+var log=load("kwameTrainingLogV1",[]);
+$("logDate").value=new Date().toISOString().slice(0,10);
+function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function muscleOf(name){var e=EX.find(function(x){return x[0]===name});return e?e[1]:"Full body"}
+function renderLog(){
+  var sorted=log.slice().sort(function(a,b){return b.date.localeCompare(a.date)||b.id-a.id});
+  $("logCount").textContent=log.length?log.length+" entries logged":"No entries yet";
+  $("logList").innerHTML=sorted.length?sorted.slice(0,30).map(function(x){
+    var sets=Number(x.sets)||0,reps=Number(x.reps)||0,kg=Number(x.kg)||0,id=Number(x.id)||0;var vol=sets*reps*kg;
+    return '<div class="log-item"><div><b>'+esc(x.exercise)+'</b><small>'+esc(x.date)+' · '+muscleOf(x.exercise)+' · '+sets+' x '+reps+(kg?' · '+kg+' kg':' · bodyweight')+(vol?' · '+vol.toLocaleString()+' kg volume':'')+(x.notes?' · '+esc(x.notes):'')+'</small></div><button class="small" data-del="'+id+'" aria-label="Delete entry">Delete</button></div>';
+  }).join(""):'<div class="empty"><b>Your log is empty.</b><br>Add your first workout on the left. Small steps count.</div>';
+  var todayStr=new Date().toISOString().slice(0,10);
+  var todaySets=log.filter(function(x){return x.date===todayStr}).reduce(function(a,x){return a+(Number(x.sets)||0)},0);
+  $("phoneSets").textContent=todaySets+" sets today";
+  $("phoneToday").textContent=new Date().toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});
+  renderProgress();
+}
+$("logForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  log.push({id:Date.now(),exercise:$("logExercise").value,date:$("logDate").value,
+    sets:+$("logSets").value,reps:+$("logReps").value,kg:+$("logKg").value||0,notes:$("logNotes").value.trim()});
+  save("kwameTrainingLogV1",log); $("logNotes").value=""; renderLog();
+  toast("Logged. Good work.");
+});
+$("logList").addEventListener("click",function(e){
+  var b=e.target.closest("[data-del]"); if(!b)return;
+  log=log.filter(function(x){return x.id!==+b.dataset.del});
+  save("kwameTrainingLogV1",log); renderLog(); toast("Entry deleted.");
+});
+function daysAgo(n){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-n);return d}
+function inRange(x,from,to){var d=new Date(x.date+"T00:00:00");return d>=from&&d<to}
+function volume(list){return list.reduce(function(s,x){return s+x.sets*x.reps*x.kg},0)}
+var chartMode="volume";
+document.querySelectorAll(".chart-toggle").forEach(function(b){
+  b.addEventListener("click",function(){
+    chartMode=b.dataset.chart;
+    document.querySelectorAll(".chart-toggle").forEach(function(x){x.classList.toggle("active",x===b)});
+    renderProgress();
+  });
+});
+function renderRM(){
+  var sel=$("rmExercise"); if(!sel)return;
+  if(!sel.options.length){
+    sel.innerHTML=EX.map(function(e){return '<option value="'+e[0]+'">'+e[0]+'</option>'}).join("");
+    var withKg=log.find(function(x){return Number(x.kg)>0});
+    if(withKg)sel.value=withKg.exercise;
+  }
+  var entries=log.filter(function(x){return x.exercise===sel.value&&Number(x.kg)>0&&/^\d{4}-\d{2}-\d{2}$/.test(String(x.date))})
+    .sort(function(a,b){return a.date.localeCompare(b.date)});
+  if(!entries.length){
+    $("rmBest").textContent="No data yet";
+    $("rmChart").innerHTML='<p class="note">Log this exercise with kg to see your estimate.</p>';
+    return;
+  }
+  var vals=entries.map(function(x){return {date:x.date,rm:Math.round(Number(x.kg)*(1+(Number(x.reps)||1)/30)*10)/10}});
+  var best=Math.max.apply(null,vals.map(function(v){return v.rm}));
+  $("rmBest").textContent=best.toLocaleString()+" kg";
+  var show=vals.slice(-10), max=Math.max.apply(null,show.map(function(v){return v.rm}).concat([1]));
+  $("rmChart").innerHTML=show.map(function(v){
+    return '<div class="rm-col"><span>'+v.rm+'</span><i style="height:'+Math.max(3,Math.round(v.rm/max*88))+'px"></i><span>'+esc(String(v.date).slice(5))+'</span></div>';
+  }).join("");
+}
+$("rmExercise").addEventListener("change",renderRM);
+function renderProgress(){
+  var now=new Date();now.setHours(0,0,0,0);
+  var tomorrow=new Date(now);tomorrow.setDate(tomorrow.getDate()+1);
+  var last7=log.filter(function(x){return inRange(x,daysAgo(6),tomorrow)});
+  var prev7=log.filter(function(x){return inRange(x,daysAgo(13),daysAgo(6))});
+  var v=volume(last7), pv=volume(prev7);
+  $("vol7").textContent=v.toLocaleString()+" kg";
+  $("sets7").textContent=last7.reduce(function(s,x){return s+x.sets},0);
+  $("sessions").textContent=new Set(log.map(function(x){return x.date})).size;
+  $("statSets").textContent=log.reduce(function(s,x){return s+x.sets},0);
+  $("volCompare").textContent=!log.length?"Log a workout to start.":
+    pv===0?"First week of data. Keep going.":
+    (v>=pv?"Up "+Math.round((v-pv)/pv*100)+"% on the week before.":"Down "+Math.round((pv-v)/pv*100)+"% on the week before. Rest counts too.");
+  var byMuscle={};
+  last7.forEach(function(x){var m=muscleOf(x.exercise);byMuscle[m]=(byMuscle[m]||0)+x.sets});
+  var rows=Object.keys(byMuscle).sort(function(a,b){return byMuscle[b]-byMuscle[a]});
+  var max=rows.length?byMuscle[rows[0]]:1;
+  $("muscleBars").innerHTML=rows.length?rows.map(function(m){
+    return '<div class="bar-row"><span>'+m+'</span><span class="bar"><i style="width:'+Math.round(byMuscle[m]/max*100)+'%"></i></span><b>'+byMuscle[m]+' sets</b></div>';
+  }).join(""):'<p class="note">No sets in the last 7 days yet.</p>';
+  $("totalVol").textContent=volume(log).toLocaleString()+" kg";
+  var dateSet=new Set(log.map(function(x){return x.date})), streak=0, cursor=new Date();cursor.setHours(0,0,0,0);
+  if(!dateSet.has(cursor.toISOString().slice(0,10)))cursor.setDate(cursor.getDate()-1);
+  while(dateSet.has(cursor.toISOString().slice(0,10))){streak++;cursor.setDate(cursor.getDate()-1)}
+  $("streak").textContent=streak+(streak===1?" day":" days");
+  $("chartTitle").textContent="Weekly "+chartMode+". Last 8 weeks.";
+  var buckets=[];
+  for(var i=7;i>=0;i--){
+    var from=daysAgo(i*7+6), to=daysAgo(i*7-1);
+    var inWeek=log.filter(function(x){return inRange(x,from,to)});
+    if(chartMode==="sets")buckets.push(inWeek.reduce(function(a,x){return a+(Number(x.sets)||0)},0));
+    else if(chartMode==="sessions")buckets.push(new Set(inWeek.map(function(x){return x.date})).size);
+    else buckets.push(volume(inWeek));
+  }
+  var bmax=Math.max.apply(null,buckets.concat([1]));
+  $("weekChart").innerHTML=buckets.map(function(b,i){
+    var label=b?(chartMode==="volume"?Math.round(b/100)/10+"t":b):"";
+    return '<div class="week-col"><span>'+label+'</span><i style="height:'+Math.max(3,Math.round(b/bmax*105))+'px"></i><span>'+(i===7?"Now":"-"+(7-i)+"w")+'</span></div>';
+  }).join("");
+  renderRM();
+}
+$("exportBtn").addEventListener("click",function(){
+  var blob=new Blob([JSON.stringify({log:log,plan:plan},null,2)],{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="kwame-training-backup.json";a.click();URL.revokeObjectURL(a.href);
+  toast("Backup downloaded.");
+});
+$("importBtn").addEventListener("click",function(){$("importFile").click()});
+function cleanEntry(x){
+  if(!x||typeof x!=="object")return null;
+  var name=String(x.exercise||"").slice(0,80);
+  if(!EX.some(function(e){return e[0]===name}))return null;
+  var date=String(x.date||"");
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return null;
+  function num(v,min,max){v=Number(v);return isFinite(v)?Math.min(max,Math.max(min,v)):min}
+  return {id:num(x.id,1,9e15)||Date.now(),exercise:name,date:date,
+    sets:Math.round(num(x.sets,1,20)),reps:Math.round(num(x.reps,1,100)),
+    kg:num(x.kg,0,1000),notes:String(x.notes||"").slice(0,200)};
+}
+$("importFile").addEventListener("change",function(){
+  var f=this.files[0]; if(!f)return;
+  f.text().then(function(t){
+    var data=JSON.parse(t);
+    if(Array.isArray(data.log))log=data.log.map(cleanEntry).filter(Boolean);
+    if(data.plan&&typeof data.plan==="object"){
+      var p=data.plan;
+      plan={days:[2,3,4,5].indexOf(+p.days)>-1?+p.days:3,
+        goal:["Muscle","Strength","Fitness"].indexOf(p.goal)>-1?p.goal:"Muscle",
+        kit:["Gym","Dumbbells","Bodyweight"].indexOf(p.kit)>-1?p.kit:"Gym",
+        level:["Beginner","Intermediate","Advanced"].indexOf(p.level)>-1?p.level:"Intermediate",
+        done:{},swaps:{}};
+      if(p.done&&typeof p.done==="object")Object.keys(p.done).forEach(function(k){
+        if(/^\d{1,2}-\d$/.test(k))plan.done[k]=!!p.done[k];
+      });
+      if(p.swaps&&typeof p.swaps==="object")Object.keys(p.swaps).forEach(function(k){
+        if(/^\d{1,2}-\d-\d$/.test(k)&&EX.some(function(e){return e[0]===p.swaps[k]}))plan.swaps[k]=p.swaps[k];
+      });
+    }
+    save("kwameTrainingLogV1",log);save("kwameTrainingPlanV1",plan);
+    renderLog();renderPlan();toast("Backup imported.");
+  }).catch(function(){toast("That file did not work.")});
+});
+
+var FIRST_DAY=["Pick your training days","Choose your kit","Build your 12 week plan","Log your first exercise","Export a backup","Plan your next session"];
+var firstDay=load("kwameFirstDayV1",{});
+function renderFirstDay(){
+  var done=FIRST_DAY.filter(function(_,i){return firstDay[i]}).length;
+  $("firstDayCount").textContent=done+" of "+FIRST_DAY.length+" done. Saves in this browser only.";
+  $("firstDay").innerHTML=FIRST_DAY.map(function(item,i){
+    return '<button class="check-toggle'+(firstDay[i]?" done":"")+'" data-first="'+i+'" aria-pressed="'+!!firstDay[i]+'"><span class="box">'+(firstDay[i]?"\u2713":"")+'</span><span>'+item+'</span></button>';
+  }).join("");
+}
+$("firstDay").addEventListener("click",function(e){
+  var b=e.target.closest("[data-first]");if(!b)return;
+  firstDay[b.dataset.first]=!firstDay[b.dataset.first];
+  save("kwameFirstDayV1",firstDay);renderFirstDay();
+});
+$("firstDayReset").addEventListener("click",function(){firstDay={};save("kwameFirstDayV1",firstDay);renderFirstDay()});
+
+renderExercises(); renderPlan(); renderLog(); renderMusclePanel(currentMuscle); renderFirstDay();
+</script>
+</body>
+</html>
