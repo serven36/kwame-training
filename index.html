@@ -146,6 +146,8 @@ footer{color:var(--muted);padding:36px 0 0;font-size:.94rem}
 .drag-hint{text-align:center;color:var(--muted);font-size:.9rem;margin-top:6px}
 .lib-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .lib-links button{background:transparent;border:1.5px solid var(--line)}
+.lib-links button.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.lib-links button .n{opacity:.75;font-weight:800}
 .swap-btn{min-height:36px;padding:.25rem .65rem;font-size:.85rem;margin-top:4px}
 .day li b{display:inline}
 .palette{position:fixed;inset:0;background:rgba(6,4,12,.72);z-index:70;display:none;align-items:start;justify-content:center;padding:12vh 14px 14px}
@@ -199,7 +201,7 @@ kbd{background:var(--surface2);border:1px solid var(--line);border-bottom-width:
     <h1>Train with<br>a plan.</h1>
     <p>Pick a muscle. Find an exercise. Build 12 weeks. Log every set.</p>
     <div class="stats">
-      <div class="stat"><b>72</b><span>exercises</span></div>
+      <div class="stat"><b id="statExercises">0</b><span>exercises</span></div>
       <div class="stat"><b>12</b><span>muscle groups</span></div>
       <div class="stat"><b>12</b><span>week plan</span></div>
       <div class="stat"><b id="statSets">0</b><span>sets logged</span></div>
@@ -297,22 +299,18 @@ kbd{background:var(--surface2);border:1px solid var(--line);border-bottom-width:
 
 <section id="exercises">
   <h2>Exercise library</h2>
-  <p class="lead">Search by name. Filter by muscle or kit. Tap a card for cues.</p>
+  <p class="lead">Barbell. Dumbbells. Resistance bands. No equipment. Every muscle covered. Tap a card for cues.</p>
   <div class="filters">
     <div><label for="search">Search</label><input id="search" type="search" placeholder="Try row, squat, curl"></div>
     <div><label for="muscleFilter">Muscle</label><select id="muscleFilter"></select></div>
     <div><label for="equipFilter">Equipment</label><select id="equipFilter"></select></div>
     <div><label for="sortSel">Sort</label><select id="sortSel"><option value="name">Name A to Z</option><option value="sets">Most sets</option><option value="muscle">Muscle group</option></select></div>
   </div>
-  <div class="lib-links" aria-label="Library quick links">
-    <button class="small" data-lib="all">All exercises</button>
-    <button class="small" data-lib="Bodyweight">Bodyweight only</button>
-    <button class="small" data-lib="Dumbbell">Dumbbell only</button>
-    <button class="small" data-lib="Barbell">Barbell only</button>
-    <button class="small" data-lib="full">Full body</button>
-  </div>
+  <div class="lib-links" id="libLinks" aria-label="Equipment filters"></div>
+  <p class="note" id="equipSummary" style="margin-top:10px"></p>
   <div class="count" id="count" style="margin-top:12px"></div>
   <div class="ex-grid" id="exGrid"></div>
+  <div style="text-align:center;margin-top:18px"><button id="showMore" class="primary" hidden>Show more exercises</button></div>
 </section>
 
 <section id="plan">
@@ -322,7 +320,7 @@ kbd{background:var(--surface2);border:1px solid var(--line);border-bottom-width:
     <div class="plan-controls">
       <div><label for="daysSel">Days each week</label><select id="daysSel"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
       <div><label for="goalSel">Goal</label><select id="goalSel"><option>Muscle</option><option>Strength</option><option>Fitness</option></select></div>
-      <div><label for="kitSel">Kit you have</label><select id="kitSel"><option>Gym</option><option>Dumbbells</option><option>Bodyweight</option></select></div>
+      <div><label for="kitSel">Kit you have</label><select id="kitSel"><option>All kit</option><option>Barbell</option><option>Dumbbells</option><option>Resistance bands</option><option>No equipment</option></select></div>
       <div><label for="levelSel">Level</label><select id="levelSel"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></div>
     </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
@@ -462,80 +460,7 @@ kbd{background:var(--surface2);border:1px solid var(--line);border-bottom-width:
 
 <script>
 // name, muscle, equipment, sets, reps, cue, also works
-var EX=[
-["Barbell Bench Press","Chest","Barbell",4,"5-8","Feet planted. Bar to mid chest. Press up and back.","Triceps, Shoulders"],
-["Incline Dumbbell Press","Chest","Dumbbell",3,"8-12","Bench at a low angle. Elbows at 45 degrees.","Shoulders, Triceps"],
-["Push-Up","Chest","Bodyweight",3,"10-20","Body in one line. Chest to a fist height.","Triceps, Abs"],
-["Cable Fly","Chest","Cable",3,"12-15","Soft elbows. Hug a big tree. Squeeze hard.","Shoulders"],
-["Machine Chest Press","Chest","Machine",3,"8-12","Seat so handles sit at chest height.","Triceps"],
-["Dips","Chest","Bodyweight",3,"6-12","Lean forward a little. Stop at shoulder depth.","Triceps, Shoulders"],
-["Deadlift","Back","Barbell",4,"3-6","Bar close. Push the floor away. Lock hips.","Glutes, Hamstrings"],
-["Pull-Up","Back","Bodyweight",4,"5-10","Full hang. Chest to bar. Control the drop.","Biceps, Forearms"],
-["Barbell Row","Back","Barbell",4,"6-10","Hinge to 45 degrees. Row to your belt line.","Biceps, Traps"],
-["Lat Pulldown","Back","Cable",3,"8-12","Chest tall. Pull elbows down to ribs.","Biceps"],
-["Seated Cable Row","Back","Cable",3,"10-14","Sit tall. Squeeze shoulder blades together.","Biceps, Traps"],
-["One-Arm Dumbbell Row","Back","Dumbbell",3,"8-12","Flat back. Row to your hip. No twist.","Biceps"],
-["Overhead Press","Shoulders","Barbell",4,"5-8","Glutes tight. Bar close to face. Press tall.","Triceps, Abs"],
-["Dumbbell Shoulder Press","Shoulders","Dumbbell",3,"8-12","Start at ear height. Press without shrugging.","Triceps"],
-["Lateral Raise","Shoulders","Dumbbell",3,"12-18","Lead with elbows. Stop at shoulder height.","Traps"],
-["Cable Lateral Raise","Shoulders","Cable",3,"12-15","Cable behind you. Raise slow. Lower slower.","Traps"],
-["Face Pull","Shoulders","Cable",3,"12-15","Pull to forehead. Thumbs point back.","Traps, Back"],
-["Pike Push-Up","Shoulders","Bodyweight",3,"6-12","Hips high. Head between hands. Press tall.","Triceps, Chest"],
-["Barbell Curl","Biceps","Barbell",3,"8-12","Elbows pinned. No swing. Full stretch.","Forearms"],
-["Incline Dumbbell Curl","Biceps","Dumbbell",3,"10-14","Arms hang back. Curl without elbows moving.","Forearms"],
-["Hammer Curl","Biceps","Dumbbell",3,"10-14","Palms face in. Control every rep.","Forearms"],
-["Cable Curl","Biceps","Cable",3,"12-15","Step back. Keep tension at the stretch.","Forearms"],
-["Preacher Curl","Biceps","Machine",3,"10-14","Upper arms fixed. Slow on the way down.","Forearms"],
-["Chin-Up","Biceps","Bodyweight",3,"5-10","Palms to you. Full hang each rep.","Back"],
-["Close-Grip Bench Press","Triceps","Barbell",4,"6-10","Hands shoulder width. Elbows tucked in.","Chest, Shoulders"],
-["Cable Pushdown","Triceps","Cable",3,"10-15","Elbows at sides. Lock out fully.","Shoulders"],
-["Overhead Cable Extension","Triceps","Cable",3,"10-14","Elbows narrow. Deep stretch behind head.","Shoulders"],
-["Skull Crusher","Triceps","Barbell",3,"8-12","Upper arms still. Bar to forehead.","Chest"],
-["Bench Dip","Triceps","Bodyweight",3,"10-18","Chest tall. Elbows point back.","Chest, Shoulders"],
-["Diamond Push-Up","Triceps","Bodyweight",3,"8-16","Hands under chest. Body in one line.","Chest"],
-["Wrist Curl","Forearms","Dumbbell",3,"12-18","Forearms on bench. Curl with wrists only.","Biceps"],
-["Reverse Curl","Forearms","Barbell",3,"10-14","Palms down. Elbows pinned to sides.","Biceps"],
-["Farmer Carry","Forearms","Dumbbell",3,"30-45 sec","Tall chest. Heavy bells. Short quick steps.","Traps, Abs"],
-["Dead Hang","Forearms","Bodyweight",3,"20-45 sec","Full grip. Shoulders down. Breathe slow.","Back"],
-["Plate Pinch Hold","Forearms","Bodyweight",3,"20-40 sec","Pinch two plates. Thumb on one side.","Biceps"],
-["Cable Wrist Extension","Forearms","Cable",3,"12-16","Light weight. Lift knuckles up slow.","Biceps"],
-["Cable Crunch","Abs","Cable",3,"10-15","Curl ribs to hips. Hips stay still.","Obliques"],
-["Hanging Knee Raise","Abs","Bodyweight",3,"10-16","No swing. Curl knees up slow.","Hip flexors"],
-["Dead Bug","Abs","Bodyweight",3,"8-12 each","Low back pressed down. Move slow.","Hip flexors"],
-["Plank","Abs","Bodyweight",3,"30-60 sec","Glutes tight. Ribs down. Breathe.","Shoulders"],
-["Russian Twist","Abs","Dumbbell",3,"10-14 each","Chest tall. Turn from the ribs.","Obliques"],
-["Ab Wheel Rollout","Abs","Bodyweight",3,"6-12","Glutes tight. Roll only as far as you control.","Lats, Shoulders"],
-["Hip Thrust","Glutes","Barbell",4,"6-10","Chin tucked. Lock out with glutes. Pause.","Hamstrings"],
-["Romanian Deadlift","Glutes","Barbell",4,"6-10","Hips back. Bar skims legs. Soft knees.","Hamstrings, Back"],
-["Glute Bridge","Glutes","Bodyweight",3,"12-18","Pause at top. Ribs down. Squeeze hard.","Hamstrings"],
-["Cable Kickback","Glutes","Cable",3,"12-15","Hips square. Kick back, not up.","Hamstrings"],
-["Bulgarian Split Squat","Glutes","Dumbbell",3,"8-12 each","Torso tall. Front foot flat. Slow drop.","Quads"],
-["Kettlebell Swing","Glutes","Kettlebell",4,"12-20","Snap hips. Bell floats. Arms are ropes.","Hamstrings, Back"],
-["Barbell Squat","Quads","Barbell",4,"5-8","Brace hard. Knees track over toes.","Glutes, Abs"],
-["Leg Press","Quads","Machine",3,"8-12","Feet flat. Deep but controlled reps.","Glutes"],
-["Walking Lunge","Quads","Dumbbell",3,"10-14 each","Long step. Torso tall. Push through heel.","Glutes"],
-["Leg Extension","Quads","Machine",3,"12-16","Pause at top. Lower slow each rep.","Hip flexors"],
-["Goblet Squat","Quads","Dumbbell",3,"10-15","Elbows inside knees. Chest tall.","Glutes, Abs"],
-["Hack Squat","Quads","Machine",3,"8-12","Full foot on plate. Control the depth.","Glutes"],
-["Nordic Curl","Hamstrings","Bodyweight",3,"4-8","Hips straight. Lower as slow as you can.","Glutes, Calves"],
-["Lying Leg Curl","Hamstrings","Machine",3,"10-14","Hips pressed down. Squeeze at top.","Calves"],
-["Seated Leg Curl","Hamstrings","Machine",3,"10-14","Lean forward a little. Full stretch.","Calves"],
-["Stiff-Leg Deadlift","Hamstrings","Dumbbell",3,"8-12","Hips back. Feel the stretch. Flat back.","Glutes, Back"],
-["Sliding Leg Curl","Hamstrings","Bodyweight",3,"8-12","Hips high. Slide heels in slow.","Glutes"],
-["Good Morning","Hamstrings","Barbell",3,"8-12","Light bar. Hips back. Brace hard.","Glutes, Back"],
-["Standing Calf Raise","Calves","Machine",4,"8-14","Full stretch. Pause at top. No bounce.","Ankles"],
-["Seated Calf Raise","Calves","Machine",3,"12-18","Slow reps. Deep stretch each time.","Ankles"],
-["Single-Leg Calf Raise","Calves","Bodyweight",3,"10-16 each","Use a step. Full range. Hold a wall.","Ankles"],
-["Donkey Calf Raise","Calves","Machine",3,"10-15","Hips hinged. Stretch then squeeze.","Hamstrings"],
-["Smith Calf Raise","Calves","Machine",3,"10-14","Balls of feet on a block. Slow tempo.","Ankles"],
-["Jump Rope","Calves","Bodyweight",3,"45-60 sec","Light feet. Small jumps. Stay tall.","Quads"],
-["Clean and Press","Full body","Barbell",4,"4-6","Explode up. Catch soft. Press tall.","Shoulders, Glutes"],
-["Turkish Get-Up","Full body","Kettlebell",3,"4-6 each","Eyes on bell. Move slow. Own each step.","Shoulders, Abs"],
-["Burpee","Full body","Bodyweight",3,"10-16","Chest to floor. Jump tall each rep.","Chest, Quads"],
-["Sled Push","Full body","Machine",4,"20-30 m","Low body angle. Drive through the floor.","Quads, Glutes"],
-["Battle Ropes","Full body","Cable",4,"30 sec","Athletic stance. Fast waves. Brace core.","Shoulders, Abs"],
-["Bear Crawl","Full body","Bodyweight",3,"20-30 m","Knees hover. Hips level. Small steps.","Abs, Shoulders"]
-];
+var EX=[["Barbell Bench Press","Chest","Barbell",4,"5-8","Feet planted. Bar to mid chest. Press up and back.","Triceps, Shoulders"],["Incline Barbell Bench Press","Chest","Barbell",4,"5-8","Low bench angle. Bar to upper chest. Elbows at 45 degrees.","Shoulders, Triceps"],["Decline Barbell Bench Press","Chest","Barbell",4,"5-8","Bar to lower chest. Keep wrists straight. Press tall.","Triceps, Shoulders"],["Barbell Floor Press","Chest","Barbell",3,"8-12","Upper arms touch floor lightly. Pause. Press hard.","Triceps, Shoulders"],["Wide-Grip Barbell Bench Press","Chest","Barbell",4,"5-8","Hands wider than shoulders. Short range. Big stretch.","Shoulders, Triceps"],["Dumbbell Bench Press","Chest","Dumbbells",4,"5-8","Bells at chest height. Press up. Lower slow.","Triceps, Shoulders"],["Incline Dumbbell Press","Chest","Dumbbells",3,"8-12","Low bench angle. Elbows at 45 degrees.","Shoulders, Triceps"],["Dumbbell Fly","Chest","Dumbbells",3,"10-15","Soft elbows. Wide stretch. Hug a big tree.","Shoulders"],["Incline Dumbbell Fly","Chest","Dumbbells",3,"10-15","Low bench. Open wide. Squeeze at the top.","Shoulders"],["Dumbbell Squeeze Press","Chest","Dumbbells",3,"8-12","Press bells together hard. Keep tension all set.","Triceps"],["Single-Arm Dumbbell Press","Chest","Dumbbells",3,"8-12","Brace your core. Press one bell. No twist.","Triceps, Abs"],["Band Chest Press","Chest","Resistance bands",3,"8-12","Band behind your back. Press forward. Squeeze chest.","Triceps, Shoulders"],["Band Fly","Chest","Resistance bands",3,"10-15","Anchor behind you. Soft elbows. Hands meet in front.","Shoulders"],["Band Crossover","Chest","Resistance bands",3,"8-12","Anchor high. Sweep down and across. Squeeze hard.","Shoulders, Abs"],["Band-Resisted Push-Up","Chest","Resistance bands",3,"8-12","Band across your back. Body in one line. Press tall.","Triceps, Abs"],["Standing Band Squeeze Press","Chest","Resistance bands",3,"8-12","Palms together on the band. Press out slow.","Triceps, Shoulders"],["Push-Up","Chest","No equipment",3,"8-16","Body in one line. Chest to a fist height.","Triceps, Abs"],["Decline Push-Up","Chest","No equipment",3,"8-16","Feet raised. Head below hips. Press tall.","Shoulders, Triceps"],["Incline Push-Up","Chest","No equipment",3,"8-16","Hands raised. Body straight. Full range.","Triceps, Abs"],["Wide Push-Up","Chest","No equipment",3,"8-16","Hands wide. Elbows out. Deep stretch.","Shoulders, Triceps"],["Archer Push-Up","Chest","No equipment",3,"8-16","One arm bends. One arm stays straight.","Triceps, Abs"],["Pseudo-Planche Push-Up","Chest","No equipment",3,"8-16","Hands by your hips. Lean forward. Press hard.","Shoulders, Triceps, Abs"],["Deadlift","Back","Barbell",4,"5-8","Bar close. Push the floor away. Lock hips.","Glutes, Hamstrings"],["Barbell Row","Back","Barbell",3,"8-12","Hinge to 45 degrees. Row to your belt line.","Biceps, Traps"],["Pendlay Row","Back","Barbell",3,"8-12","Bar rests each rep. Flat back. Row to chest.","Biceps, Traps"],["T-Bar Row","Back","Barbell",3,"8-12","Chest tall. Row the end of the bar to your stomach.","Biceps, Traps"],["Rack Pull","Back","Barbell",4,"5-8","Bar at knee height. Hips through. Lock out tall.","Glutes, Traps"],["Barbell Shrug","Back","Barbell",3,"10-15","Heavy bar. Shrug to ears. Pause at top.","Traps, Forearms"],["One-Arm Dumbbell Row","Back","Dumbbells",3,"8-12","Flat back. Row to your hip. No twist.","Biceps"],["Bent-Over Dumbbell Row","Back","Dumbbells",3,"8-12","Hinge flat. Row both bells to your ribs.","Biceps, Traps"],["Chest-Supported Dumbbell Row","Back","Dumbbells",3,"8-12","Chest on bench. Row wide. Squeeze shoulder blades.","Biceps, Traps"],["Dumbbell Pullover","Back","Dumbbells",3,"8-12","Soft elbows. Stretch overhead. Pull with lats.","Chest, Triceps"],["Dumbbell Shrug","Back","Dumbbells",3,"10-15","Bells at sides. Shrug up. Pause. Lower slow.","Traps, Forearms"],["Band Lat Pulldown","Back","Resistance bands",3,"8-12","Anchor high. Pull elbows down to ribs.","Biceps"],["Band Row","Back","Resistance bands",3,"8-12","Anchor in front. Sit or stand tall. Squeeze back.","Biceps, Traps"],["Straight-Arm Band Pulldown","Back","Resistance bands",3,"8-12","Arms straight. Sweep band to thighs. Lats work.","Triceps, Abs"],["Single-Arm Band Row","Back","Resistance bands",3,"8-12","One arm rows. Hips square. No twist.","Biceps, Abs"],["Band Deadlift","Back","Resistance bands",4,"5-8","Stand on band. Hinge. Snap hips forward.","Glutes, Hamstrings"],["Pull-Up","Back","No equipment",4,"5-8","Full hang. Chest to bar. Control the drop.","Biceps, Forearms"],["Under-Table Row","Back","No equipment",3,"8-16","Body straight under a table. Pull chest up.","Biceps, Traps"],["Superman","Back","No equipment",3,"8-16","Lie face down. Lift chest and legs. Pause.","Glutes, Shoulders"],["Prone Y Raise","Back","No equipment",3,"8-16","Thumbs up. Lift arms in a Y. Squeeze back.","Shoulders, Traps"],["Reverse Snow Angel","Back","No equipment",3,"8-16","Face down. Sweep arms wide and slow.","Shoulders, Traps"],["Overhead Press","Shoulders","Barbell",4,"5-8","Glutes tight. Bar close to face. Press tall.","Triceps, Abs"],["Barbell Push Press","Shoulders","Barbell",3,"8-12","Dip with legs. Drive bar overhead. Lock out.","Triceps, Quads"],["Barbell Upright Row","Shoulders","Barbell",3,"8-12","Bar close to body. Elbows lead. Stop at chest.","Traps, Biceps"],["Barbell Front Raise","Shoulders","Barbell",3,"10-15","Arms straight. Raise to eye height. Lower slow.","Chest, Traps"],["Landmine Press","Shoulders","Barbell",3,"8-12","Bar end in one hand. Press up and forward.","Triceps, Abs"],["Dumbbell Shoulder Press","Shoulders","Dumbbells",3,"8-12","Start at ear height. Press without shrugging.","Triceps"],["Lateral Raise","Shoulders","Dumbbells",3,"10-15","Lead with elbows. Stop at shoulder height.","Traps"],["Dumbbell Front Raise","Shoulders","Dumbbells",3,"10-15","Raise to eye height. No swing. Lower slow.","Chest"],["Rear Delt Fly","Shoulders","Dumbbells",3,"10-15","Hinge over. Open arms wide. Squeeze back of shoulders.","Back, Traps"],["Arnold Press","Shoulders","Dumbbells",3,"8-12","Palms turn as you press. Full range each rep.","Triceps"],["Seated Dumbbell Press","Shoulders","Dumbbells",3,"8-12","Back supported. Press tall. Ribs down.","Triceps, Abs"],["Band Overhead Press","Shoulders","Resistance bands",4,"5-8","Stand on band. Press overhead. Glutes tight.","Triceps, Abs"],["Band Lateral Raise","Shoulders","Resistance bands",3,"10-15","Stand on band. Raise to shoulder height. Slow down.","Traps"],["Band Front Raise","Shoulders","Resistance bands",3,"10-15","Stand on band. Raise to eye height. No swing.","Chest"],["Band Pull-Apart","Shoulders","Resistance bands",3,"10-15","Arms straight in front. Pull band to chest.","Back, Traps"],["Band Face Pull","Shoulders","Resistance bands",3,"10-15","Anchor at face height. Pull to forehead. Thumbs back.","Traps, Back"],["Band Rear Delt Fly","Shoulders","Resistance bands",3,"10-15","Hinge over. Open arms wide against the band.","Back, Traps"],["Pike Push-Up","Shoulders","No equipment",3,"8-16","Hips high. Head between hands. Press tall.","Triceps, Chest"],["Handstand Push-Up","Shoulders","No equipment",3,"8-16","Wall for balance. Lower slow. Press tall.","Triceps, Abs"],["Wall Handstand Hold","Shoulders","No equipment",3,"30-60 sec","Hands on floor. Body straight. Breathe slow.","Triceps, Abs"],["Hindu Push-Up","Shoulders","No equipment",3,"8-16","Sweep chest forward and up. Hips follow.","Chest, Triceps"],["Prone T Raise","Shoulders","No equipment",3,"8-16","Arms out in a T. Lift and squeeze. Pause.","Back, Traps"],["Barbell Curl","Biceps","Barbell",3,"10-15","Elbows pinned. No swing. Full stretch.","Forearms"],["Wide-Grip Barbell Curl","Biceps","Barbell",3,"10-15","Hands wide. Elbows still. Squeeze hard.","Forearms"],["Close-Grip Barbell Curl","Biceps","Barbell",3,"10-15","Hands narrow. Curl to chest. Lower slow.","Forearms"],["Barbell Drag Curl","Biceps","Barbell",3,"10-15","Bar slides up your body. Elbows pull back.","Forearms, Shoulders"],["Barbell 21s","Biceps","Barbell",3,"21","Seven low reps. Seven high reps. Seven full reps.","Forearms"],["Dumbbell Curl","Biceps","Dumbbells",3,"10-15","Palms up. Elbows pinned. Full stretch.","Forearms"],["Alternating Dumbbell Curl","Biceps","Dumbbells",3,"10-15","One arm at a time. No swing. Squeeze top.","Forearms"],["Incline Dumbbell Curl","Biceps","Dumbbells",3,"10-15","Arms hang back. Curl without elbows moving.","Forearms"],["Hammer Curl","Biceps","Dumbbells",3,"10-15","Palms face in. Control every rep.","Forearms"],["Concentration Curl","Biceps","Dumbbells",3,"10-15","Elbow on thigh. Curl slow. Squeeze hard.","Forearms"],["Cross-Body Hammer Curl","Biceps","Dumbbells",3,"10-15","Curl across your body. Palms face in.","Forearms"],["Zottman Curl","Biceps","Dumbbells",3,"10-15","Curl palms up. Lower palms down. Slow.","Forearms"],["Band Curl","Biceps","Resistance bands",3,"10-15","Stand on band. Elbows pinned. Squeeze top.","Forearms"],["Band Hammer Curl","Biceps","Resistance bands",3,"10-15","Palms face in. Curl against the band. Slow down.","Forearms"],["Single-Arm Band Curl","Biceps","Resistance bands",3,"10-15","One arm curls. Other hand holds band low.","Forearms, Abs"],["Band Concentration Curl","Biceps","Resistance bands",3,"10-15","Elbow on thigh. Curl slow against band.","Forearms"],["Band Drag Curl","Biceps","Resistance bands",3,"10-15","Hands slide up your body. Elbows pull back.","Forearms, Shoulders"],["Chin-Up","Biceps","No equipment",4,"5-8","Palms to you. Full hang each rep.","Back, Forearms"],["Negative Chin-Up","Biceps","No equipment",4,"5-8","Jump to top. Lower as slow as you can.","Back, Forearms"],["Self-Resisted Curl","Biceps","No equipment",3,"8-16","One hand resists the other. Curl hard and slow.","Forearms"],["Doorway Curl","Biceps","No equipment",3,"8-16","Hold a frame. Lean back. Curl your body up.","Back, Forearms"],["Isometric Biceps Hold","Biceps","No equipment",3,"30-60 sec","Elbows bent hard. Squeeze biceps for time.","Forearms"],["Close-Grip Bench Press","Triceps","Barbell",4,"5-8","Hands shoulder width. Elbows tucked in.","Chest, Shoulders"],["Skull Crusher","Triceps","Barbell",3,"8-12","Upper arms still. Bar to forehead. Extend hard.","Chest"],["Barbell Overhead Extension","Triceps","Barbell",3,"10-15","Elbows narrow. Deep stretch behind head.","Shoulders, Abs"],["JM Press","Triceps","Barbell",3,"8-12","Bar to chin height. Elbows forward. Press up.","Chest, Shoulders"],["Overhead Dumbbell Extension","Triceps","Dumbbells",3,"10-15","One bell overhead. Elbows narrow. Deep stretch.","Shoulders"],["Single-Arm Overhead Dumbbell Extension","Triceps","Dumbbells",3,"10-15","One arm. Elbow by ear. Extend tall.","Shoulders, Abs"],["Dumbbell Kickback","Triceps","Dumbbells",3,"10-15","Upper arm still. Kick bell back. Lock out.","Shoulders"],["Dumbbell Skull Crusher","Triceps","Dumbbells",3,"8-12","Bells by ears. Extend up. Upper arms still.","Chest"],["Tate Press","Triceps","Dumbbells",3,"8-12","Bells over chest. Elbows out. Press up.","Chest, Shoulders"],["Band Pushdown","Triceps","Resistance bands",3,"10-15","Anchor high. Elbows at sides. Lock out fully.","Shoulders"],["Band Overhead Extension","Triceps","Resistance bands",3,"10-15","Band behind you. Elbows narrow. Extend tall.","Shoulders, Abs"],["Band Triceps Kickback","Triceps","Resistance bands",3,"10-15","Hinge over. Upper arm still. Kick hand back.","Shoulders"],["Single-Arm Band Pushdown","Triceps","Resistance bands",3,"10-15","One arm pushes down. Elbow pinned. Lock out.","Shoulders, Abs"],["Band Close-Grip Press","Triceps","Resistance bands",3,"8-12","Band behind back. Hands narrow. Press forward.","Chest, Shoulders"],["Diamond Push-Up","Triceps","No equipment",3,"8-16","Hands under chest. Body in one line.","Chest, Abs"],["Close Push-Up","Triceps","No equipment",3,"8-16","Hands under shoulders. Elbows brush ribs.","Chest, Abs"],["Chair Dip","Triceps","No equipment",3,"8-16","Hands on a chair. Elbows point back. Chest tall.","Chest, Shoulders"],["Dips","Triceps","No equipment",3,"8-16","Lean forward a little. Stop at shoulder depth.","Chest, Shoulders"],["Floor Triceps Extension","Triceps","No equipment",3,"8-16","Forearms on floor. Push up with triceps only.","Chest, Abs"],["Reverse Barbell Curl","Forearms","Barbell",3,"10-15","Palms down. Elbows pinned to sides.","Biceps"],["Barbell Wrist Curl","Forearms","Barbell",3,"10-15","Forearms supported. Curl with wrists only.","Biceps"],["Behind-Back Barbell Wrist Curl","Forearms","Barbell",3,"10-15","Bar behind you. Curl wrists up. Slow.","Biceps"],["Barbell Finger Curl","Forearms","Barbell",3,"10-15","Bar rolls to fingers. Close grip hard.","Biceps"],["Barbell Static Hold","Forearms","Barbell",3,"30-60 sec","Heavy bar. Stand tall. Grip hard for time.","Traps, Abs"],["Dumbbell Wrist Curl","Forearms","Dumbbells",3,"10-15","Forearms on bench. Curl with wrists only.","Biceps"],["Reverse Dumbbell Wrist Curl","Forearms","Dumbbells",3,"10-15","Palms down. Lift knuckles up slow.","Biceps"],["Farmer Carry","Forearms","Dumbbells",3,"30-60 sec","Tall chest. Heavy bells. Short quick steps.","Traps, Abs"],["Dumbbell Finger Curl","Forearms","Dumbbells",3,"10-15","Bell rolls to fingers. Squeeze grip shut.","Biceps"],["Dumbbell Pronation and Supination","Forearms","Dumbbells",3,"8-12","Hold bell end. Turn palm down. Turn palm up.","Biceps"],["Band Wrist Curl","Forearms","Resistance bands",3,"10-15","Forearm supported. Curl wrist against band.","Biceps"],["Band Reverse Wrist Curl","Forearms","Resistance bands",3,"10-15","Palm down. Lift knuckles against band.","Biceps"],["Band Finger Extension","Forearms","Resistance bands",3,"10-15","Band around fingers. Open hand wide. Slow.","Biceps"],["Band Pronation","Forearms","Resistance bands",3,"8-12","Band pulls thumb side. Turn palm down slow.","Biceps"],["Band Supination","Forearms","Resistance bands",3,"8-12","Band pulls pinky side. Turn palm up slow.","Biceps"],["Dead Hang","Forearms","No equipment",3,"30-60 sec","Full grip. Shoulders down. Breathe slow.","Back, Shoulders"],["Towel Hang","Forearms","No equipment",3,"30-60 sec","Grip a towel over a bar. Hang tall. Grip hard.","Back, Biceps"],["Fingertip Push-Up","Forearms","No equipment",3,"8-16","On fingertips. Body straight. Small range first.","Chest, Triceps"],["Self-Resisted Wrist Curl","Forearms","No equipment",3,"8-16","One hand resists. Curl wrist hard and slow.","Biceps"],["Fist Squeeze Hold","Forearms","No equipment",3,"30-60 sec","Squeeze fists as hard as you can. Hold.","Biceps"],["Barbell Rollout","Abs","Barbell",3,"8-12","Glutes tight. Roll only as far as you control.","Lats, Shoulders"],["Barbell Sit-Up","Abs","Barbell",3,"8-12","Bar on chest. Sit up tall. Lower slow.","Hip flexors"],["Landmine Rotation","Abs","Barbell",3,"8-12","Bar end in both hands. Turn hips and ribs.","Obliques, Shoulders"],["Barbell Russian Twist","Abs","Barbell",3,"10-15","Bar across body. Turn from the ribs.","Obliques"],["Overhead Barbell March","Abs","Barbell",3,"8-12","Bar overhead. March slow. Ribs down.","Shoulders, Glutes"],["Dumbbell Russian Twist","Abs","Dumbbells",3,"10-15","Chest tall. Turn from the ribs.","Obliques"],["Dumbbell Sit-Up","Abs","Dumbbells",3,"8-12","Bell on chest. Sit up tall. Lower slow.","Hip flexors"],["Dumbbell Dead Bug","Abs","Dumbbells",3,"8-12","Bell over chest. Low back pressed down. Move slow.","Hip flexors, Shoulders"],["Weighted Crunch","Abs","Dumbbells",3,"10-15","Bell on chest. Curl ribs to hips.","Hip flexors"],["Dumbbell Side Bend","Abs","Dumbbells",3,"8-12","Bell at side. Bend slow. Stand tall.","Obliques, Forearms"],["Band Crunch","Abs","Resistance bands",3,"10-15","Anchor high. Curl ribs to hips. Hips still.","Obliques"],["Band Woodchopper","Abs","Resistance bands",3,"10-15","Anchor high or low. Turn ribs across body.","Obliques, Shoulders"],["Pallof Press","Abs","Resistance bands",3,"10-15","Band pulls sideways. Press out. Do not twist.","Obliques, Glutes"],["Band Dead Bug","Abs","Resistance bands",3,"8-12","Band in hands. Low back down. Legs move slow.","Hip flexors"],["Band Russian Twist","Abs","Resistance bands",3,"10-15","Band pulls sideways. Turn ribs against it.","Obliques"],["Plank","Abs","No equipment",3,"30-60 sec","Glutes tight. Ribs down. Breathe.","Shoulders, Glutes"],["Side Plank","Abs","No equipment",3,"30-60 sec","Elbow under shoulder. Hips high. Body straight.","Obliques, Glutes"],["Dead Bug","Abs","No equipment",3,"8-16","Low back pressed down. Move slow.","Hip flexors"],["Crunch","Abs","No equipment",3,"8-16","Curl ribs to hips. Small range. Squeeze hard.","Hip flexors"],["Bicycle Crunch","Abs","No equipment",3,"8-16","Elbow to opposite knee. Turn from ribs.","Obliques"],["Leg Raise","Abs","No equipment",3,"8-16","Legs up slow. Low back stays down.","Hip flexors"],["Hanging Knee Raise","Abs","No equipment",3,"30-60 sec","No swing. Curl knees up slow.","Hip flexors, Forearms"],["Hollow Hold","Abs","No equipment",3,"30-60 sec","Low back down. Arms and legs hover. Breathe.","Hip flexors"],["Mountain Climber","Abs","No equipment",3,"8-16","Hands under shoulders. Drive knees fast. Hips level.","Shoulders, Quads"],["V-Up","Abs","No equipment",3,"8-16","Arms and legs meet at top. Lower slow.","Hip flexors"],["Barbell Hip Thrust","Glutes","Barbell",4,"5-8","Chin tucked. Lock out with glutes. Pause.","Hamstrings"],["Barbell Glute Bridge","Glutes","Barbell",3,"8-12","Bar on hips. Pause at top. Ribs down.","Hamstrings"],["Sumo Deadlift","Glutes","Barbell",4,"5-8","Wide stance. Chest tall. Push floor apart.","Hamstrings, Quads"],["Barbell Reverse Lunge","Glutes","Barbell",3,"8-12","Step back long. Torso tall. Drive front heel.","Quads, Hamstrings"],["Barbell Step-Up","Glutes","Barbell",3,"8-12","Whole foot on box. Drive through heel. Stand tall.","Quads, Hamstrings"],["Dumbbell Hip Thrust","Glutes","Dumbbells",4,"5-8","Bell on hips. Lock out with glutes. Pause.","Hamstrings"],["Single-Leg Dumbbell Hip Thrust","Glutes","Dumbbells",4,"5-8","One foot down. Hips level. Squeeze top.","Hamstrings, Abs"],["Bulgarian Split Squat","Glutes","Dumbbells",3,"8-12","Torso tall. Front foot flat. Slow drop.","Quads, Hamstrings"],["Dumbbell Step-Up","Glutes","Dumbbells",3,"8-12","Whole foot on box. Drive through heel.","Quads, Hamstrings"],["Dumbbell Sumo Squat","Glutes","Dumbbells",3,"8-12","Wide stance. Bell low. Knees track toes.","Quads, Hamstrings"],["Band Hip Thrust","Glutes","Resistance bands",4,"5-8","Band across hips. Lock out. Pause and squeeze.","Hamstrings"],["Band Glute Bridge","Glutes","Resistance bands",3,"8-12","Band across hips. Pause at top. Ribs down.","Hamstrings"],["Band Glute Kickback","Glutes","Resistance bands",3,"10-15","Hips square. Kick back, not up.","Hamstrings"],["Band Abduction","Glutes","Resistance bands",3,"10-15","Band above knees. Push knees out slow.","Hip flexors"],["Band Fire Hydrant","Glutes","Resistance bands",3,"8-12","On all fours. Knee lifts to side. Hips still.","Abs"],["Monster Walk","Glutes","Resistance bands",3,"30-60 sec","Band above knees. Half squat. Step sideways.","Quads, Hamstrings"],["Glute Bridge","Glutes","No equipment",3,"8-16","Pause at top. Ribs down. Squeeze hard.","Hamstrings"],["Single-Leg Glute Bridge","Glutes","No equipment",3,"8-16","One foot down. Hips level. Pause at top.","Hamstrings, Abs"],["Frog Pump","Glutes","No equipment",3,"8-16","Feet together. Knees wide. Pump hips up.","Hamstrings"],["Donkey Kick","Glutes","No equipment",3,"8-16","On all fours. Kick heel to ceiling. Hips still.","Hamstrings, Abs"],["Fire Hydrant","Glutes","No equipment",3,"8-16","On all fours. Knee lifts to side. Slow.","Abs"],["Prone Leg Lift","Glutes","No equipment",3,"8-16","Face down. Lift one leg with glute. Pause.","Hamstrings, Back"],["Barbell Squat","Quads","Barbell",4,"5-8","Brace hard. Knees track over toes.","Glutes, Abs"],["Front Squat","Quads","Barbell",4,"5-8","Elbows high. Torso tall. Sit between heels.","Glutes, Abs"],["Barbell Lunge","Quads","Barbell",3,"8-12","Long step. Torso tall. Push through front foot.","Glutes, Hamstrings"],["Barbell Split Squat","Quads","Barbell",3,"8-12","Feet split. Drop straight down. Drive up.","Glutes, Hamstrings"],["Zercher Squat","Quads","Barbell",4,"5-8","Bar in elbows. Brace hard. Sit deep.","Glutes, Abs, Biceps"],["Pause Barbell Squat","Quads","Barbell",4,"5-8","Pause in the hole. Stay tight. Drive up.","Glutes, Abs"],["Goblet Squat","Quads","Dumbbells",3,"8-12","Elbows inside knees. Chest tall.","Glutes, Abs"],["Walking Lunge","Quads","Dumbbells",3,"8-12","Long step. Torso tall. Push through heel.","Glutes, Hamstrings"],["Dumbbell Split Squat","Quads","Dumbbells",3,"8-12","Bells at sides. Drop straight down. Drive up.","Glutes, Hamstrings"],["Dumbbell Squat","Quads","Dumbbells",3,"8-12","Bells at sides. Chest tall. Full depth.","Glutes, Forearms"],["Heel-Elevated Dumbbell Squat","Quads","Dumbbells",3,"8-12","Heels raised. Knees travel forward. Torso tall.","Glutes, Calves"],["Band Squat","Quads","Resistance bands",3,"8-12","Stand on band. Band on shoulders. Sit deep.","Glutes, Abs"],["Band Leg Extension","Quads","Resistance bands",3,"10-15","Anchor low behind you. Straighten knee. Squeeze quad.","Hip flexors"],["Band Split Squat","Quads","Resistance bands",3,"8-12","Stand on band. Drop straight down. Drive up.","Glutes, Hamstrings"],["Band Lunge","Quads","Resistance bands",3,"8-12","Stand on band. Long step. Torso tall.","Glutes, Hamstrings"],["Spanish Squat","Quads","Resistance bands",3,"8-12","Band behind knees. Sit back. Shins stay tall.","Glutes, Calves"],["Bodyweight Squat","Quads","No equipment",3,"8-16","Sit between heels. Chest tall. Stand tall.","Glutes, Abs"],["Jump Squat","Quads","No equipment",3,"8-16","Squat down. Jump tall. Land soft.","Glutes, Calves"],["Split Squat","Quads","No equipment",3,"8-16","Feet split. Drop straight down. Drive up.","Glutes, Hamstrings"],["Reverse Lunge","Quads","No equipment",3,"8-16","Step back long. Torso tall. Drive front heel.","Glutes, Hamstrings"],["Wall Sit","Quads","No equipment",3,"30-60 sec","Back on wall. Knees at 90 degrees. Breathe.","Glutes, Calves"],["Pistol Squat","Quads","No equipment",3,"8-16","One leg squats. Other leg straight. Control depth.","Glutes, Abs"],["Sissy Squat","Quads","No equipment",3,"8-16","Knees travel forward. Hips straight. Lean back slow.","Hip flexors, Abs"],["Romanian Deadlift","Hamstrings","Barbell",4,"5-8","Hips back. Bar skims legs. Soft knees.","Glutes, Back"],["Stiff-Leg Barbell Deadlift","Hamstrings","Barbell",4,"5-8","Legs near straight. Flat back. Deep stretch.","Glutes, Back"],["Good Morning","Hamstrings","Barbell",3,"8-12","Light bar. Hips back. Brace hard.","Glutes, Back"],["Deficit Deadlift","Hamstrings","Barbell",4,"5-8","Stand on a plate. Bar close. Push floor away.","Glutes, Back"],["Snatch-Grip Deadlift","Hamstrings","Barbell",4,"5-8","Hands wide. Chest tall. Hips through hard.","Glutes, Back, Traps"],["Dumbbell Romanian Deadlift","Hamstrings","Dumbbells",4,"5-8","Hips back. Bells skim legs. Soft knees.","Glutes, Back"],["Single-Leg Dumbbell Romanian Deadlift","Hamstrings","Dumbbells",4,"5-8","Hips square. Reach back leg long. Flat back.","Glutes, Abs"],["Dumbbell Leg Curl","Hamstrings","Dumbbells",3,"10-15","Bell between feet. Curl heels to glutes. Slow.","Calves"],["Dumbbell Good Morning","Hamstrings","Dumbbells",3,"8-12","Bell on chest. Hips back. Flat back.","Glutes, Back"],["Dumbbell Stiff-Leg Deadlift","Hamstrings","Dumbbells",4,"5-8","Legs near straight. Feel stretch. Flat back.","Glutes, Back"],["Band Romanian Deadlift","Hamstrings","Resistance bands",4,"5-8","Stand on band. Hips back. Snap hips forward.","Glutes, Back"],["Band Leg Curl","Hamstrings","Resistance bands",3,"10-15","Anchor low. Curl heel to glute. Slow down.","Calves"],["Standing Band Leg Curl","Hamstrings","Resistance bands",3,"10-15","Stand tall. Curl heel up against band.","Calves, Glutes"],["Band Good Morning","Hamstrings","Resistance bands",3,"8-12","Band on shoulders. Hips back. Flat back.","Glutes, Back"],["Band-Assisted Nordic Curl","Hamstrings","Resistance bands",3,"10-15","Band helps you up. Lower as slow as you can.","Glutes, Calves"],["Nordic Curl","Hamstrings","No equipment",3,"8-16","Hips straight. Lower as slow as you can.","Glutes, Calves"],["Sliding Leg Curl","Hamstrings","No equipment",3,"8-16","Hips high. Slide heels in slow.","Glutes, Abs"],["Hamstring Walkout","Hamstrings","No equipment",3,"8-16","Bridge up. Walk feet out. Walk back in.","Glutes, Abs"],["Single-Leg Sliding Leg Curl","Hamstrings","No equipment",3,"8-16","One heel slides. Hips high and level.","Glutes, Abs"],["Inchworm","Hamstrings","No equipment",3,"8-16","Walk hands out. Hips high. Walk feet in.","Abs, Shoulders, Calves"],["Barbell Calf Raise","Calves","Barbell",3,"10-15","Bar on back. Full stretch. Pause at top.","Ankles, Quads"],["Seated Barbell Calf Raise","Calves","Barbell",3,"10-15","Bar on knees. Deep stretch. Squeeze top.","Ankles"],["Barbell Donkey Calf Raise","Calves","Barbell",3,"10-15","Hips hinged. Stretch then squeeze. No bounce.","Hamstrings, Ankles"],["Barbell Jump Shrug","Calves","Barbell",3,"10-15","Explode up on toes. Shrug hard. Land soft.","Traps, Quads"],["Dumbbell Calf Raise","Calves","Dumbbells",3,"10-15","Bells at sides. Full stretch. Pause at top.","Ankles, Forearms"],["Single-Leg Dumbbell Calf Raise","Calves","Dumbbells",3,"10-15","One foot on step. Full range. Hold support.","Ankles"],["Seated Dumbbell Calf Raise","Calves","Dumbbells",3,"10-15","Bells on knees. Slow reps. Deep stretch.","Ankles"],["Farmer Walk on Toes","Calves","Dumbbells",3,"30-60 sec","Heavy bells. Walk tall on toes. Short steps.","Forearms, Traps, Abs"],["Band Calf Raise","Calves","Resistance bands",3,"10-15","Stand on band. Rise tall. Pause at top.","Ankles"],["Single-Leg Band Calf Raise","Calves","Resistance bands",3,"10-15","One foot on band. Full range. Slow down.","Ankles"],["Seated Band Calf Raise","Calves","Resistance bands",3,"10-15","Band over knees. Press toes down. Squeeze.","Ankles"],["Band Tibialis Raise","Calves","Resistance bands",3,"10-15","Band pulls toes down. Lift toes up slow.","Ankles"],["Band Ankle Plantar Flexion","Calves","Resistance bands",3,"8-12","Band around foot. Point toes hard. Slow return.","Ankles"],["Standing Calf Raise","Calves","No equipment",3,"8-16","Full stretch. Pause at top. No bounce.","Ankles"],["Single-Leg Calf Raise","Calves","No equipment",3,"8-16","Use a step. Full range. Hold a wall.","Ankles"],["Calf Raise on Step","Calves","No equipment",3,"8-16","Heels drop below step. Rise tall. Pause.","Ankles"],["Pogo Jump","Calves","No equipment",3,"8-16","Stiff ankles. Small fast jumps. Stay tall.","Quads, Glutes"],["Wall Tibialis Raise","Calves","No equipment",3,"8-16","Back on wall. Lift toes up. Lower slow.","Ankles"],["Bent-Knee Calf Raise","Calves","No equipment",3,"8-16","Knees bent. Rise tall. Pause at top.","Ankles, Hamstrings"],["Clean and Press","Full body","Barbell",4,"5-8","Explode up. Catch soft. Press tall.","Shoulders, Glutes, Quads"],["Barbell Thruster","Full body","Barbell",4,"5-8","Front squat into press. One smooth move.","Quads, Shoulders, Abs"],["Power Clean","Full body","Barbell",4,"5-8","Explode hips. Catch bar on shoulders. Stand tall.","Glutes, Back, Traps"],["Barbell Snatch","Full body","Barbell",4,"5-8","Wide grip. Explode up. Catch overhead. Stand tall.","Shoulders, Glutes, Back"],["Bear Complex","Full body","Barbell",4,"5-8","Clean. Squat. Press. Squat. Press. Repeat.","Quads, Shoulders, Back"],["Dumbbell Thruster","Full body","Dumbbells",4,"5-8","Squat down. Drive up. Press bells overhead.","Quads, Shoulders, Abs"],["Dumbbell Clean and Press","Full body","Dumbbells",4,"5-8","Hinge. Clean bells to shoulders. Press tall.","Glutes, Shoulders, Back"],["Dumbbell Snatch","Full body","Dumbbells",4,"5-8","One bell. Explode hips. Punch hand overhead.","Glutes, Shoulders, Back"],["Devil Press","Full body","Dumbbells",3,"8-12","Burpee with bells. Swing bells overhead.","Chest, Glutes, Shoulders"],["Dumbbell Man Maker","Full body","Dumbbells",3,"8-12","Push-up. Row each side. Clean and press.","Chest, Back, Quads, Shoulders"],["Dumbbell Swing","Full body","Dumbbells",3,"8-12","Snap hips. Bells float. Arms are ropes.","Glutes, Hamstrings, Back"],["Band Thruster","Full body","Resistance bands",4,"5-8","Squat on band. Drive up. Press overhead.","Quads, Shoulders, Abs"],["Band Clean and Press","Full body","Resistance bands",4,"5-8","Hinge. Pull band to shoulders. Press tall.","Glutes, Shoulders, Back"],["Band Deadlift to Row","Full body","Resistance bands",4,"5-8","Hinge up. Row band to ribs. Hips back down.","Glutes, Back, Biceps"],["Band Squat to Press","Full body","Resistance bands",3,"8-12","Squat deep. Stand and press band overhead.","Quads, Shoulders, Glutes"],["Band Burpee","Full body","Resistance bands",3,"8-12","Band in hands. Chest down. Jump and press.","Chest, Quads, Shoulders"],["Burpee","Full body","No equipment",3,"8-16","Chest to floor. Jump tall each rep.","Chest, Quads, Abs"],["Bear Crawl","Full body","No equipment",3,"30-60 sec","Knees hover. Hips level. Small steps.","Abs, Shoulders, Quads"],["Jumping Jack","Full body","No equipment",3,"8-16","Jump wide. Arms overhead. Land light.","Calves, Shoulders"],["Squat Thrust","Full body","No equipment",3,"8-16","Squat. Kick feet back. Stand tall fast.","Quads, Abs, Chest"],["Crab Walk","Full body","No equipment",3,"30-60 sec","Hips high. Walk hands and feet. Chest open.","Triceps, Glutes, Abs"],["High Knees","Full body","No equipment",3,"8-16","Run on spot. Knees high. Arms pump fast.","Hip flexors, Calves, Abs"]];
 var MUSCLE_INFO={
 "All":"Start with big moves. Squat. Hinge. Push. Pull. Then add smaller work.",
 "Chest":"Press and fly work. Keep shoulders down and back.",
@@ -553,15 +478,41 @@ var MUSCLE_INFO={
 };
 var $=function(id){return document.getElementById(id)};
 var muscles=["All"].concat(Array.from(new Set(EX.map(function(e){return e[1]}))));
-var equips=["All"].concat(Array.from(new Set(EX.map(function(e){return e[2]}))).sort());
-var currentMuscle="All", modalExercise=null;
+var equips=["All","Barbell","Dumbbells","Resistance bands","No equipment"];
+var currentMuscle="All", modalExercise=null, showLimit=60;
 function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2600)}
 function fillSelect(el,items){el.innerHTML=items.map(function(x){return '<option>'+x+'</option>'}).join("")}
-fillSelect($("muscleFilter"),muscles); fillSelect($("equipFilter"),equips);
-$("logExercise").innerHTML=EX.map(function(e){return '<option value="'+e[0]+'">'+e[0]+' ('+e[1]+')</option>'}).join("");
-$("muscleChips").innerHTML=muscles.map(function(m){return '<button class="chip'+(m==="All"?" active":"")+'" data-chip="'+m+'">'+m+'</button>'}).join("");
+function countFor(list){return list.length}
+fillSelect($("muscleFilter"),muscles);
+$("equipFilter").innerHTML=equips.map(function(eq){
+  var n=eq==="All"?EX.length:EX.filter(function(e){return e[2]===eq}).length;
+  var label=eq==="All"?"All equipment":eq;
+  return '<option value="'+eq+'">'+label+' ('+n+')</option>';
+}).join("");
+$("statExercises").textContent=EX.length;
+$("equipSummary").textContent=["Barbell","Dumbbells","Resistance bands","No equipment"].map(function(eq){
+  return eq+": "+EX.filter(function(e){return e[2]===eq}).length;
+}).join(" \u00b7 ")+" \u00b7 Total: "+EX.length;
+$("libLinks").innerHTML=equips.map(function(eq){
+  var n=eq==="All"?EX.length:EX.filter(function(e){return e[2]===eq}).length;
+  var label=eq==="All"?"All":eq;
+  return '<button class="small'+(eq==="All"?" active":"")+'" data-lib="'+eq+'">'+label+' <span class="n">'+n+'</span></button>';
+}).join("");
+function groupedOptions(){
+  return muscles.slice(1).map(function(m){
+    return '<optgroup label="'+m+'">'+EX.filter(function(e){return e[1]===m}).map(function(e){
+      return '<option value="'+e[0]+'">'+e[0]+' ('+e[2]+')</option>';
+    }).join("")+'</optgroup>';
+  }).join("");
+}
+$("logExercise").innerHTML=groupedOptions();
+$("muscleChips").innerHTML=muscles.map(function(m){
+  var n=m==="All"?EX.length:EX.filter(function(e){return e[1]===m}).length;
+  return '<button class="chip'+(m==="All"?" active":"")+'" data-chip="'+m+'">'+m+' ('+n+')</button>';
+}).join("");
 
 function setMuscle(m,scroll){
+  showLimit=60;
   currentMuscle=m; $("muscleFilter").value=m;
   $("muscleTitle").textContent=m==="All"?"All muscles":m;
   $("muscleText").textContent=MUSCLE_INFO[m]||"";
@@ -577,17 +528,15 @@ document.querySelectorAll(".muscle").forEach(function(s){
 });
 $("muscleChips").addEventListener("click",function(e){var b=e.target.closest("[data-chip]");if(b)setMuscle(b.dataset.chip,false)});
 $("muscleFilter").addEventListener("change",function(){setMuscle(this.value,false)});
-$("equipFilter").addEventListener("change",renderExercises);
-$("search").addEventListener("input",renderExercises);
-$("sortSel").addEventListener("change",renderExercises);
-document.querySelector(".lib-links").addEventListener("click",function(e){
+$("equipFilter").addEventListener("change",function(){showLimit=60;renderExercises()});
+$("search").addEventListener("input",function(){showLimit=60;renderExercises()});
+$("sortSel").addEventListener("change",function(){showLimit=60;renderExercises()});
+$("showMore").addEventListener("click",function(){showLimit+=60;renderExercises()});
+$("libLinks").addEventListener("click",function(e){
   var b=e.target.closest("[data-lib]"); if(!b)return;
-  var v=b.dataset.lib;
-  if(v==="all"){setMuscle("All",false);$("equipFilter").value="All";}
-  else if(v==="full"){setMuscle("Full body",false);$("equipFilter").value="All";}
-  else{setMuscle("All",false);$("equipFilter").value=v;}
+  showLimit=60;
+  $("equipFilter").value=b.dataset.lib;
   renderExercises();
-  document.getElementById("exercises").scrollIntoView({behavior:"smooth"});
 });
 
 function renderExercises(){
@@ -602,20 +551,27 @@ function renderExercises(){
     if(sort==="muscle")return a[1].localeCompare(b[1])||a[0].localeCompare(b[0]);
     return a[0].localeCompare(b[0]);
   });
-  $("count").textContent=list.length+" of 72 exercises";
-  $("exGrid").innerHTML=list.length?list.map(function(e){
+  var eqLabel=eq==="All"?"all equipment":eq.toLowerCase();
+  var musLabel=currentMuscle==="All"?"all muscles":currentMuscle;
+  $("count").textContent=list.length+" exercises \u00b7 "+musLabel+" \u00b7 "+eqLabel+(list.length>showLimit?" \u00b7 showing "+showLimit:"");
+  document.querySelectorAll("[data-lib]").forEach(function(b){b.classList.toggle("active",b.dataset.lib===eq)});
+  $("showMore").hidden=list.length<=showLimit;
+  $("showMore").textContent="Show more exercises ("+(list.length-showLimit)+" left)";
+  $("exGrid").innerHTML=list.length?list.slice(0,showLimit).map(function(e){
     return '<button class="ex-card" data-ex="'+e[0]+'"><span><span class="tag lime">'+e[1]+'</span> <span class="tag">'+e[2]+'</span></span><h3>'+e[0]+'</h3><span>'+e[5]+'</span><span class="meta">'+e[3]+' sets · '+e[4]+' reps · also '+e[6]+'</span></button>';
   }).join(""):'<div class="empty">No match. Clear the search or pick other kit.</div>';
 }
-function patternFor(name){
-  var n=name.toLowerCase();
-  if(/squat|lunge|leg press|split/.test(n))return["squat","Squat pattern","Down slow. Drive up strong."];
-  if(/deadlift|swing|thrust|bridge|good morning|kickback/.test(n))return["hinge","Hinge pattern","Hips back. Snap hips forward."];
+function patternFor(ex){
+  var n=ex[0].toLowerCase(), m=ex[1];
+  if(/leg curl|leg extension|calf|tibialis|pogo|spanish squat|sissy/.test(n))return["leg","Leg pattern","Full stretch. Pause. Squeeze."];
+  if(/squat|lunge|split|step-up|wall sit|pistol/.test(n))return["squat","Squat pattern","Down slow. Drive up strong."];
+  if(/deadlift|swing|thrust|bridge|good morning|hinge|frog|donkey|hydrant|monster|abduction|nordic|walkout|inchworm/.test(n))return["hinge","Hinge pattern","Hips back. Snap hips forward."];
+  if(m==="Glutes"&&/kickback/.test(n))return["hinge","Hinge pattern","Hips square. Squeeze glute hard."];
+  if(/plank|dead bug|twist|crunch|rollout|leg raise|knee raise|hollow|v-up|woodchopper|pallof|sit-up|rotation|march|mountain/.test(n))return["core","Core pattern","Brace hard. Move slow."];
+  if(/row|pull|shrug|superman|snow angel|y raise|t raise|pull-apart/.test(n))return["pull","Pull pattern","Pull to your body. Control the return."];
+  if(/wrist|finger|pronation|supination|fist|hang/.test(n))return["curl","Grip pattern","Squeeze hard. Move slow."];
   if(/curl|chin/.test(n))return["curl","Curl pattern","Elbows still. Squeeze at top."];
-  if(/row|pull|face pull|hang/.test(n))return["pull","Pull pattern","Pull to your body. Control the return."];
-  if(/plank|bug|twist|crunch|rollout|raise|crawl/.test(n))return["core","Core pattern","Brace hard. Move slow."];
-  if(/calf|jump|extension|curl/.test(n))return["leg","Leg pattern","Full stretch. Pause. Squeeze."];
-  if(/carry|hold|rope|sled|burpee|get-up|clean/.test(n))return["carry","Full body pattern","Stay tall. Keep moving."];
+  if(/carry|burpee|thruster|clean|snatch|devil|man maker|crawl|jumping jack|squat thrust|crab|high knees|complex/.test(n))return["carry","Full body pattern","Stay tall. Keep moving."];
   return["push","Push pattern","Press away. Lower with control."];
 }
 function demoSVG(pattern){
@@ -637,7 +593,7 @@ function openExercise(ex){
   $("modalEquip").textContent=ex[2]; $("modalSets").textContent=ex[3];
   $("modalReps").textContent=ex[4];
   $("modalRest").textContent=(ex[3]>=4?"2-3 min":"60-90 sec");
-  var pat=patternFor(ex[0]);
+  var pat=patternFor(ex);
   $("demoFigure").innerHTML=demoSVG(pat[0]);
   $("demoLabel").textContent=pat[1];
   $("demoTempo").textContent=pat[2];
@@ -752,7 +708,7 @@ $("musclePanel").addEventListener("click",function(e){
 var paletteSel=0, paletteList=[];
 function renderPalette(){
   var q=$("paletteInput").value.trim().toLowerCase();
-  paletteList=EX.filter(function(e){return !q||(e[0]+" "+e[1]+" "+e[2]).toLowerCase().indexOf(q)>-1}).slice(0,8);
+  paletteList=EX.filter(function(e){return !q||(e[0]+" "+e[1]+" "+e[2]+" "+e[6]).toLowerCase().indexOf(q)>-1}).slice(0,8);
   paletteSel=Math.min(paletteSel,Math.max(0,paletteList.length-1));
   $("paletteList").innerHTML=paletteList.length?paletteList.map(function(e,i){
     return '<button data-pal="'+e[0]+'" class="'+(i===paletteSel?"sel":"")+'"><span>'+e[0]+'</span><span class="tag">'+e[1]+'</span></button>';
@@ -797,13 +753,14 @@ function phaseFor(w){
   if(w<=11)return{name:"Push",note:"Hard sets. Leave 1 rep in reserve.",rpe:"RPE 9"};
   return{name:"Deload",note:"Half the sets. Light weight. Recover well.",rpe:"RPE 5"};
 }
+function kitAllows(e,kit){
+  if(!kit||kit==="All kit")return true;
+  if(kit==="No equipment")return e[2]==="No equipment";
+  return e[2]===kit||e[2]==="No equipment";
+}
 function pickExercise(muscle,kit,seed){
   var pool=EX.filter(function(e){return e[1]===muscle});
-  var ok=pool.filter(function(e){
-    if(kit==="Gym")return true;
-    if(kit==="Dumbbells")return e[2]==="Dumbbell"||e[2]==="Bodyweight"||e[2]==="Kettlebell";
-    return e[2]==="Bodyweight";
-  });
+  var ok=pool.filter(function(e){return kitAllows(e,kit)});
   if(!ok.length)ok=pool;
   return ok[Math.abs(seed)%ok.length];
 }
@@ -812,11 +769,7 @@ function buildPlanData(){
 }
 function alternatives(muscle,kit){
   var pool=EX.filter(function(e){return e[1]===muscle});
-  var ok=pool.filter(function(e){
-    if(kit==="Gym")return true;
-    if(kit==="Dumbbells")return e[2]==="Dumbbell"||e[2]==="Bodyweight"||e[2]==="Kettlebell";
-    return e[2]==="Bodyweight";
-  });
+  var ok=pool.filter(function(e){return kitAllows(e,kit)});
   return ok.length?ok:pool;
 }
 function planExercise(di,i,muscle){
@@ -852,6 +805,9 @@ function scheme(p,w){
 }
 function renderPlan(){
   if(!plan)plan=buildPlanData();
+  if(["All kit","Barbell","Dumbbells","Resistance bands","No equipment"].indexOf(plan.kit)<0){
+    plan.kit=plan.kit==="Dumbbells"?"Dumbbells":"All kit";
+  }
   $("daysSel").value=plan.days;$("goalSel").value=plan.goal;$("kitSel").value=plan.kit;$("levelSel").value=plan.level;
   $("weekBtns").innerHTML=Array.from({length:12},function(_,i){
     return '<button data-week="'+(i+1)+'" class="'+(week===i+1?"active":"")+'" aria-label="Week '+(i+1)+'">'+(i+1)+'</button>';
@@ -922,7 +878,7 @@ function renderLog(){
   $("logCount").textContent=log.length?log.length+" entries logged":"No entries yet";
   $("logList").innerHTML=sorted.length?sorted.slice(0,30).map(function(x){
     var sets=Number(x.sets)||0,reps=Number(x.reps)||0,kg=Number(x.kg)||0,id=Number(x.id)||0;var vol=sets*reps*kg;
-    return '<div class="log-item"><div><b>'+esc(x.exercise)+'</b><small>'+esc(x.date)+' · '+muscleOf(x.exercise)+' · '+sets+' x '+reps+(kg?' · '+kg+' kg':' · bodyweight')+(vol?' · '+vol.toLocaleString()+' kg volume':'')+(x.notes?' · '+esc(x.notes):'')+'</small></div><button class="small" data-del="'+id+'" aria-label="Delete entry">Delete</button></div>';
+    return '<div class="log-item"><div><b>'+esc(x.exercise)+'</b><small>'+esc(x.date)+' · '+muscleOf(x.exercise)+' · '+sets+' x '+reps+(kg?' · '+kg+' kg':' · no added weight')+(vol?' · '+vol.toLocaleString()+' kg volume':'')+(x.notes?' · '+esc(x.notes):'')+'</small></div><button class="small" data-del="'+id+'" aria-label="Delete entry">Delete</button></div>';
   }).join(""):'<div class="empty"><b>Your log is empty.</b><br>Add your first workout on the left. Small steps count.</div>';
   var todayStr=new Date().toISOString().slice(0,10);
   var todaySets=log.filter(function(x){return x.date===todayStr}).reduce(function(a,x){return a+(Number(x.sets)||0)},0);
@@ -956,7 +912,7 @@ document.querySelectorAll(".chart-toggle").forEach(function(b){
 function renderRM(){
   var sel=$("rmExercise"); if(!sel)return;
   if(!sel.options.length){
-    sel.innerHTML=EX.map(function(e){return '<option value="'+e[0]+'">'+e[0]+'</option>'}).join("");
+    sel.innerHTML=groupedOptions();
     var withKg=log.find(function(x){return Number(x.kg)>0});
     if(withKg)sel.value=withKg.exercise;
   }
@@ -1044,7 +1000,7 @@ $("importFile").addEventListener("change",function(){
       var p=data.plan;
       plan={days:[2,3,4,5].indexOf(+p.days)>-1?+p.days:3,
         goal:["Muscle","Strength","Fitness"].indexOf(p.goal)>-1?p.goal:"Muscle",
-        kit:["Gym","Dumbbells","Bodyweight"].indexOf(p.kit)>-1?p.kit:"Gym",
+        kit:["All kit","Barbell","Dumbbells","Resistance bands","No equipment"].indexOf(p.kit)>-1?p.kit:"All kit",
         level:["Beginner","Intermediate","Advanced"].indexOf(p.level)>-1?p.level:"Intermediate",
         done:{},swaps:{}};
       if(p.done&&typeof p.done==="object")Object.keys(p.done).forEach(function(k){
